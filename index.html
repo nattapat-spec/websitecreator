@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Archetype Masterclass & Customer Journey Planner</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        },
+                        ecommerce: '#ec4899',
+                        service: '#06b6d4',
+                        corporate: '#3b82f6',
+                        education: '#8b5cf6'
+                    },
+                    fontFamily: {
+                        sans: ['Prompt', 'Kanit', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Prompt', 'Kanit', 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card {
+            background: rgba(51, 65, 85, 0.4);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body x-data="courseApp()" class="min-h-screen flex flex-col selection:bg-brand-500 selection:text-white antialiased">
+
+    <!-- Top Navigation Header Bar -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Title -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-600 via-brand-500 to-cyan-400 flex items-center justify-center text-white shadow-lg shadow-brand-500/30 shrink-0">
+                        <i class="fa-solid fa-cubes-stacked text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs uppercase tracking-wider text-brand-400 font-semibold block">Masterclass & Architecture Planner</span>
+                        <h1 class="text-base sm:text-lg font-bold text-white line-clamp-1">เจาะลึกประเภทเว็บไซต์ธุรกิจ & UI/UX Fundamentals</h1>
+                    </div>
+                </div>
+
+                <!-- Global Badge -->
+                <div class="hidden lg:flex items-center gap-3">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Dynamic Alpine.js Simulator Enabled
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navigation Bar -->
+        <div class="border-t border-slate-800/80 bg-slate-900/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <nav class="flex overflow-x-auto py-2 gap-2 custom-scrollbar">
+                    <button @click="activeTab = 'overview'" 
+                            :class="activeTab === 'overview' ? 'bg-brand-600 text-white shadow-lg shadow-brand-600/30 font-semibold' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'"
+                            class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all whitespace-nowrap shrink-0">
+                        <i class="fa-solid fa-clock"></i>
+                        <span>ภาพรวม & เวลา</span>
+                    </button>
+
+                    <button @click="activeTab = 'simulator'" 
+                            :class="activeTab === 'simulator' ? 'bg-brand-600 text-white shadow-lg shadow-brand-600/30 font-semibold' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'"
+                            class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all whitespace-nowrap shrink-0">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
+                        <span>สารบัญประเภทเว็บ (Simulator)</span>
+                    </button>
+
+                    <!-- Customer Journey & Orientation -->
+                    <button @click="activeTab = 'orientation'" 
+                            :class="activeTab === 'orientation' ? 'bg-brand-600 text-white shadow-lg shadow-brand-600/30 font-semibold' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'"
+                            class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all whitespace-nowrap shrink-0">
+                        <i class="fa-solid fa-route text-emerald-400"></i>
+                        <span>1. Customer Journey & Orientation</span>
+                    </button>
+
+                    <button @click="activeTab = 'archetypes'" 
+                            :class="activeTab === 'archetypes' ? 'bg-brand-600 text-white shadow-lg shadow-brand-600/30 font-semibold' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'"
+                            class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all whitespace-nowrap shrink-0">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>2. Masterclass 4 เว็บ</span>
+                    </button>
+
+                    <button @click="activeTab = 'resources'" 
+                            :class="activeTab === 'resources' ? 'bg-brand-600 text-white shadow-lg shadow-brand-600/30 font-semibold' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'"
+                            class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all whitespace-nowrap shrink-0">
+                        <i class="fa-brands fa-youtube text-rose-400"></i>
+                        <span>3. คีย์เวิร์ดวิจัย</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Toast Notification Popup -->
+        <div class="fixed top-24 right-4 z-50 transition-all duration-300 transform" x-show="toast.show" x-transition:enter="ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-2">
+            <div class="px-4 py-3 rounded-xl bg-slate-800 border border-brand-500/50 shadow-2xl flex items-center gap-3 text-sm text-slate-100">
+                <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+                <span x-text="toast.message"></span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        <!-- ================= TAB: CUSTOMER JOURNEY & ORIENTATION ================= -->
+        <section x-show="activeTab === 'orientation'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" class="space-y-8">
+            
+            <!-- TOP HERO HEADER: CUSTOMER JOURNEY -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-brand-950 to-slate-900 border-2 border-brand-500/40 p-6 md:p-10 shadow-2xl shadow-brand-500/10">
+                <div class="absolute -right-12 -top-12 w-96 h-96 bg-brand-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-12 -bottom-12 w-80 h-80 bg-pink-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="relative z-10 space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-500/20 text-brand-300 text-xs sm:text-sm font-extrabold border border-brand-500/40 shadow-sm">
+                            <i class="fa-solid fa-star text-amber-400 animate-spin" style="animation-duration: 8s;"></i> หัวใจสำคัญที่สุดของการออกแบบเว็บไซต์ธุรกิจ
+                        </span>
+                        <span class="text-xs text-slate-400 bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700">
+                            <i class="fa-solid fa-user-check text-emerald-400 mr-1.5"></i> Customer-Centric Architecture
+                        </span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
+                            พฤติกรรมการตัดสินใจของลูกค้ายุคใหม่ <br class="hidden sm:inline"/>
+                            <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-400 via-pink-400 to-amber-300">(Customer Journey & Touchpoints)</span>
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base md:text-lg font-normal leading-relaxed max-w-4xl">
+                            ในยุคข้อมูลล้นทะลัก ลูกค้าไม่ได้ซื้อเพราะแค่เห็นโฆษณา แต่ตัดสินใจผ่านเส้นทางหลายจุดเชื่อมโยง (Multi-Touchpoints) เว็บไซต์ที่ไม่เข้าใจ Customer Journey จะเสียลูกค้าให้คู่แข่งในเวลาเพียงไม่ถึง 3 วินาที!
+                        </p>
+                    </div>
+
+                    <!-- Quick Metrics Summary Pills -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                        <div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-1">
+                            <span class="text-xs text-slate-400 block">เวลาตัดสินใจแรกเห็น</span>
+                            <span class="text-lg font-bold text-amber-400">3-5 วินาที</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-1">
+                            <span class="text-xs text-slate-400 block">การค้นข้อมูลก่อนซื้อ</span>
+                            <span class="text-lg font-bold text-cyan-400">81% ของผู้บริโภค</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-1">
+                            <span class="text-xs text-slate-400 block">ผลกระทบจาก Social Proof</span>
+                            <span class="text-lg font-bold text-pink-400">+270% Conversion</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-1">
+                            <span class="text-xs text-slate-400 block">การเข้าผ่านจอมือถือ</span>
+                            <span class="text-lg font-bold text-emerald-400">> 75% Mobile Traffic</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- UPDATED 3-STAGE CUSTOMER JOURNEY MATRIX -->
+            <div class="glass-panel p-6 md:p-8 rounded-3xl space-y-6 border border-brand-500/20">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="text-xs font-bold text-brand-400 uppercase tracking-widest block">กระบวนการตัดสินใจของลูกค้า (3-Stage Digital Journey)</span>
+                        <h3 class="text-xl md:text-2xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-diagram-project text-emerald-400"></i> จากคนแปลกหน้า สู่ลูกค้าตัวจริง
+                        </h3>
+                    </div>
+                </div>
+
+                <!-- Stage Timeline Grid (3 Stages) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+                    
+                    <!-- Stage 1: Discovery -->
+                    <div class="glass-card p-6 rounded-2xl border-t-4 border-t-amber-400 space-y-4 relative flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-8 h-8 rounded-full bg-amber-400/20 text-amber-400 font-extrabold text-sm flex items-center justify-center">1</span>
+                                <span class="text-xs text-amber-400 font-bold bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/20">Discovery</span>
+                            </div>
+                            <h4 class="font-bold text-slate-100 text-base">1. Discovery (การรับรู้/แรกเห็น)</h4>
+                            <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-800 space-y-1">
+                                <span class="text-xs font-bold text-amber-300 block"><i class="fa-solid fa-user-clock mr-1"></i> พฤติกรรม:</span>
+                                <p class="text-xs text-slate-300 leading-relaxed">ผู้ใช้เปิดเว็บเข้ามา มีเวลาแค่ 3-5 วินาที ในการตัดสินใจว่าจะอ่านต่อหรือกดปิด</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2 pt-3 border-t border-slate-800/80">
+                            <span class="text-xs text-amber-300 font-bold block"><i class="fa-solid fa-bullseye text-xs mr-1"></i> หน้าที่ของเว็บ:</span>
+                            <p class="text-xs text-slate-200 leading-relaxed bg-amber-500/10 p-3 rounded-xl border border-amber-500/20">
+                                ส่วน Hero Banner (หน้าแรกบนสุด) ต้องมี Hook ที่ชัดเจน บอกทันทีว่า "เราขายอะไร และเขาจะได้ประโยชน์อะไร"
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Stage 2: Consideration -->
+                    <div class="glass-card p-6 rounded-2xl border-t-4 border-t-brand-400 space-y-4 relative flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-8 h-8 rounded-full bg-brand-400/20 text-brand-400 font-extrabold text-sm flex items-center justify-center">2</span>
+                                <span class="text-xs text-brand-400 font-bold bg-brand-500/10 px-2.5 py-1 rounded-lg border border-brand-500/20">Consideration</span>
+                            </div>
+                            <h4 class="font-bold text-slate-100 text-base">2. Consideration (การพิจารณา/เปรียบเทียบ)</h4>
+                            <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-800 space-y-1">
+                                <span class="text-xs font-bold text-brand-300 block"><i class="fa-solid fa-magnifying-glass-chart mr-1"></i> พฤติกรรม:</span>
+                                <p class="text-xs text-slate-300 leading-relaxed">ผู้ใช้เลื่อนดูข้อมูลเพื่อหาเหตุผลมาสนับสนุนความอยากได้</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2 pt-3 border-t border-slate-800/80">
+                            <span class="text-xs text-brand-300 font-bold block"><i class="fa-solid fa-bullseye text-xs mr-1"></i> หน้าที่ของเว็บ:</span>
+                            <p class="text-xs text-slate-200 leading-relaxed bg-brand-500/10 p-3 rounded-xl border border-brand-500/20">
+                                ต้องมีภาพกราฟิกสวยๆ (Infographic/Feature Cards) ที่อ่านง่าย ชี้จุดเด่นสินค้า และมี Social Proof (รีวิว/ลูกค้าที่เคยใช้)
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Stage 3: Decision -->
+                    <div class="glass-card p-6 rounded-2xl border-t-4 border-t-emerald-400 space-y-4 relative flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-8 h-8 rounded-full bg-emerald-400/20 text-emerald-400 font-extrabold text-sm flex items-center justify-center">3</span>
+                                <span class="text-xs text-emerald-400 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/20">Decision</span>
+                            </div>
+                            <h4 class="font-bold text-slate-100 text-base">3. Decision (การตัดสินใจ/ลงมือทำ)</h4>
+                            <div class="p-3.5 bg-slate-900/80 rounded-xl border border-slate-800 space-y-1">
+                                <span class="text-xs font-bold text-emerald-300 block"><i class="fa-solid fa-credit-card mr-1"></i> พฤติกรรม:</span>
+                                <p class="text-xs text-slate-300 leading-relaxed">ผู้ใช้พร้อมจะจ่ายเงินหรือติดต่อ</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2 pt-3 border-t border-slate-800/80">
+                            <span class="text-xs text-emerald-300 font-bold block"><i class="fa-solid fa-bullseye text-xs mr-1"></i> หน้าที่ของเว็บ:</span>
+                            <p class="text-xs text-slate-200 leading-relaxed bg-emerald-500/10 p-3 rounded-xl border border-emerald-500/20">
+                                ต้องมี Call-to-Action (CTA) ที่ชัดเจน เช่น ปุ่ม "สั่งซื้อเลย", ฟอร์มกรอกข้อมูล หรือปุ่ม LINE สะดวก ไม่ซับซ้อน
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CUSTOMER BEHAVIOR PSYCHOLOGY & UX SOLUTIONS CARD -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Friction Points & UX Solutions -->
+                <div class="glass-panel p-6 rounded-2xl space-y-4 border-l-4 border-l-rose-500">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation text-rose-400"></i> จุดสะดุดที่ทำให้ลูกค้ากดปิดเว็บหนี (Friction Points)
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 space-y-1 text-xs">
+                            <span class="font-bold text-rose-400 block">❌ ไม่รู้ว่าเว็บนี้ขายอะไรใน 3 วินาทีแรก:</span>
+                            <p class="text-slate-300">ใช้สโลแกนสวยหรูแต่คลุมเครือ ไม่มีภาพสินค้าหรือบริการชัดเจน</p>
+                            <span class="text-emerald-400 font-semibold block pt-1">✔ แก้ไข: ใช้ Headline ตรงไปตรงมา + ภาพสินค้าเด่นที่สุด</span>
+                        </div>
+                        <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 space-y-1 text-xs">
+                            <span class="font-bold text-rose-400 block">❌ หาปุ่มสั่งซื้อหรือติดต่อไม่เจอ:</span>
+                            <p class="text-slate-300">ปุ่ม CTA กลมกลืนกับพื้นหลัง หรือซ่อนอยู่ในเมนูลึกเกินไป</p>
+                            <span class="text-emerald-400 font-semibold block pt-1">✔ แก้ไข: ใช้สีปุ่ม CTA ตัดกับเว็บ + ปุ่ม Sticky Floating</span>
+                        </div>
+                        <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 space-y-1 text-xs">
+                            <span class="font-bold text-rose-400 block">❌ ฟอร์มยาวเกินไป ถามข้อมูลจุกจิก:</span>
+                            <p class="text-slate-300">ให้กรอกข้อมูล 8-10 ช่องก่อนขอใบเสนอราคา</p>
+                            <span class="text-emerald-400 font-semibold block pt-1">✔ แก้ไข: เหลือเฉพาะ ชื่อ, เบอร์/LINE, และโจทย์สั้นๆ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trust Signals & Social Proof Tactics -->
+                <div class="glass-panel p-6 rounded-2xl space-y-4 border-l-4 border-l-emerald-500">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-emerald-400"></i> ตัวเร่งการตัดสินใจ (Trust Signals & Trigger)
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 space-y-1 text-xs">
+                            <span class="font-bold text-amber-400 block">⭐ Real Customer Reviews & Ratings:</span>
+                            <p class="text-slate-300">มีรีวิวพร้อมภาพสินค้าจริงจากลูกค้าเก่า เพิ่มความเชื่อมั่นสูงขึ้นถึง 3 เท่า</p>
+                        </div>
+                        <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 space-y-1 text-xs">
+                            <span class="font-bold text-cyan-400 block">🏆 ตราการันตี & โลโก้ลูกค้า (Client Logos / Badges):</span>
+                            <p class="text-slate-300">การแสดงตรา SSL Secure, DBD Registered หรือโลโก้แบรนด์ชั้นนำที่เคยใช้บริการ</p>
+                        </div>
+                        <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 space-y-1 text-xs">
+                            <span class="font-bold text-pink-400 block">🔥 Urgency & Scarcity (ข้อเสนอจำกัดเวลา):</span>
+                            <p class="text-slate-300">"ลดพิเศษเฉพาะ 50 ท่านแรก" หรือ "นัดหมายวันนี้ รับฟรีแผนวิเคราะห์ UX"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REAL WEBSITE LINKS GALLERY SECTION -->
+            <div class="glass-panel p-6 rounded-3xl space-y-6 border border-emerald-500/30">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                    <div class="space-y-1">
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold uppercase border border-emerald-500/30">
+                            <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Interactive Case Studies
+                        </span>
+                        <h3 class="text-xl font-bold text-white">ตัวอย่างเว็บไซต์จริงในแต่ละประเภท (คลิกเพื่อศึกษาดูงาน)</h3>
+                        <p class="text-xs text-slate-300">กดที่ปุ่มลิงก์ด้านล่างเพื่อเปิดหน้าเว็บจริงของแบรนด์ตัวอย่าง และสังเกตการวางโครงสร้าง Customer Journey, โทนสี และตำแหน่งปุ่ม Call-To-Action</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- E-Commerce Live Links Card -->
+                    <div class="glass-card p-5 rounded-2xl border-t-4 border-t-pink-500 space-y-4 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-8 h-8 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center font-bold text-sm">1</span>
+                                <span class="text-[10px] font-bold uppercase bg-pink-500/20 text-pink-300 px-2 py-0.5 rounded">E-Commerce</span>
+                            </div>
+                            <h4 class="font-bold text-white text-base">เว็บขายสินค้าออนไลน์</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">เน้นตะกร้าสินค้า ระบบค้นหาตัวกรอง และการปิดการขายทันที</p>
+                        </div>
+                        
+                        <div class="space-y-2 pt-2 border-t border-slate-800/80">
+                            <span class="text-[11px] font-semibold text-slate-400 block">คลิกเข้าชมเว็บจริง:</span>
+                            <div class="space-y-1.5">
+                                <a href="https://shopee.co.th" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 rounded-xl bg-slate-900/90 hover:bg-pink-600/30 hover:border-pink-500/50 border border-slate-800 text-xs text-slate-200 transition group">
+                                    <span class="font-bold text-slate-100 group-hover:text-pink-300"><i class="fa-solid fa-bag-shopping text-pink-400 mr-1.5"></i> Shopee Thailand</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-pink-300"></i>
+                                </a>
+                                <a href="https://www.pomelofashion.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 rounded-xl bg-slate-900/90 hover:bg-pink-600/30 hover:border-pink-500/50 border border-slate-800 text-xs text-slate-200 transition group">
+                                    <span class="font-bold text-slate-100 group-hover:text-pink-300"><i class="fa-solid fa-shirt text-pink-400 mr-1.5"></i> Pomelo Fashion</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-pink-300"></i>
+                                </a>
+                                <a href="https://www.central.co.th" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 rounded-xl bg-slate-900/90 hover:bg-pink-600/30 hover:border-pink-500/50 border border-slate-800 text-xs text-slate-200 transition group">
+                                    <span class="font-bold text-slate-100 group-hover:text-pink-300"><i class="fa-solid fa-store text-pink-400 mr-1.5"></i> Central Online</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-pink-300"></i>
+                                </a>
+                                <a href="https://www.apple.com/th" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 rounded-xl bg-slate-900/90 hover:bg-pink-600/30 hover:border-pink-500/50 border border-slate-800 text-xs text-slate-200 transition group">
+                                    <span class="font-bold text-slate-100 group-hover:text-pink-300"><i class="fa-brands fa-apple text-pink-400 mr-1.5"></i> Apple Store TH</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-pink-300"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Live Links Card -->
+                    <div class="glass-card p-5 rounded-2xl border-t-4 border-t-cyan-400 space-y-4 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-8 h-8 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-sm">2</span>
+                                <span class="text-[10px] font-bold uppercase bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded">Service & Lead</span>
+                            </div>
+                            <h4 class="font-bold text-white text-base">เว็บบริการ / นัดหมาย</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">เน้นโชว์ Portfolio ผลงาน ฟอร์มขอราคา และปุ่มนัดคุยงาน</p>
+                        </div>
+                        
+                        <div class="space-y-2 pt-2 border-t border-slate-800/80">
+                            <span class="text-[11px] font-semibold text-slate-400 block">คลิกเข้าชมเว็บจริง:</span>
+                            <div class="space-y-1.5">
+                                <a href="https://sevenpeakssoftware.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 rounded-xl bg-slate-900/90 hover:bg-cyan-600/30 hover:border-cyan-500/50 border border-slate-800 text-xs text-slate-200 transition group">
+                                    <span class="font-bold text-slate-100 group-hover:text-cyan-300"><i class="fa-solid fa-code text-cyan-400 mr-1.5"></i> Seven Peaks Software</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-cyan-300"></i>
+                                </a>
+                                <a href="https://fastwork.co" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 rounded-xl bg-slate-900/90 hover:bg-cyan-600/30 hover:border-cyan-500/50 border border-slate-800 text-xs text-slate-200 transition group">
+                                    <span class="font-bold text-slate-100 group-hover:text-cyan-300"><i class="fa-solid fa-briefcase text-cyan-400 mr-1.5"></i> Fastwork Thailand</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-cyan-300"></i>
+                                </a>
+                                <a href="https://www.designil.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 rounded-xl bg-slate-900/90 hover:bg-cyan-600/30 hover:border-cyan-500/50 border border-slate-800 text-xs text-slate-200 transition group">
+                                    <span class="font-bold text-slate-100 group-hover:text-cyan-300"><i class="fa-solid fa-palette text-cyan-400 mr-1.5"></i> Designil Media</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-cyan-300"></i>
+                                </a>
+                                <a href="https://www.agoda.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 rounded-xl bg-slate-900/90 hover:bg-cyan-600/30 hover:border-cyan-500/50 border border-slate-800 text-xs text-slate-200 transition group">
+                                    <span class="font-bold text-slate-100 group-hover:text-cyan-300"><i class="fa-solid fa-hotel text-cyan-400 mr-1.5"></i> Agoda Booking</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-cyan-300"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Corporate Live Links Card -->
+                    <div class="glass-card p-5 rounded-2xl border-t-4 border-t-blue-500 space-y-4 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-8 h-8 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-sm">3</span>
+                                <span class="text-[10px] font-bold uppercase bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded">Corporate</span>
+                            </div>
+                            <h4 class="font-bold text-white text-base">เว็บองค์กรใหญ่ / B2B</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">เน้นภาพลักษณ์ วิสัยทัศน์ รายงาน IR นโยบาย ESG และรับสมัครงาน</p>
+                        </div>
+                        
+                        <div class="space-y-2 pt-2 border-t border-slate-800/80">
+                            <span class="text-[11px] font-semibold text-slate-400 block">คลิกเข้าชมเว็บจริง:</span>
+                            <div class="space-y-1.5">
+                                <a href="https://www.pttplc.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 rounded-xl bg-slate-900/90 hover:bg-blue-600/30 hover:border-blue-500/50 border border-slate-800 text-xs text-slate-200 transition group">
+                                    <span class="font-bold text-slate-100 group-hover:text-blue-300"><i class="fa-solid fa-building text-blue-400 mr-1.5"></i> PTT PLC</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-blue-300"></i>
+                                </a>
+                                <a href="https://www.scg.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 rounded-xl bg-slate-900/90 hover:bg-blue-600/30 hover:border-blue-500/50 border border-slate-800 text-xs text-slate-200 transition group">
+                                    <span class="font-bold text-slate-100 group-hover:text-blue-300"><i class="fa-solid fa-industry text-blue-400 mr-1.5"></i> SCG Group</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-blue-300"></i>
+                                </a>
+                                <a href="https://www.kasikornbank.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 rounded-xl bg-slate-900/90 hover:bg-blue-600/30 hover:border-blue-500/50 border border-slate-800 text-xs text-slate-200 transition group">
+                                    <span class="font-bold text-slate-100 group-hover:text-blue-300"><i class="fa-solid fa-piggy-bank text-blue-400 mr-1.5"></i> Kasikornbank Corporate</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-blue-300"></i>
+                                </a>
+                                <a href="https://www.thaiairways.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 rounded-xl bg-slate-900/90 hover:bg-blue-600/30 hover:border-blue-500/50 border border-slate-800 text-xs text-slate-200 transition group">
+                                    <span class="font-bold text-slate-100 group-hover:text-blue-300"><i class="fa-solid fa-plane text-blue-400 mr-1.5"></i> Thai Airways</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-blue-300"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education Live Links Card -->
+                    <div class="glass-card p-5 rounded-2xl border-t-4 border-t-purple-500 space-y-4 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-8 h-8 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-sm">4</span>
+                                <span class="text-[10px] font-bold uppercase bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded">Education</span>
+                            </div>
+                            <h4 class="font-bold text-white text-base">เว็บคอร์สเรียน / LMS Portal</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">เน้นสารบัญบทเรียน วิดีโอตัวอย่างฟรี และการลงทะเบียนสมาชิก</p>
+                        </div>
+                        
+                        <div class="space-y-2 pt-2 border-t border-slate-800/80">
+                            <span class="text-[11px] font-semibold text-slate-400 block">คลิกเข้าชมเว็บจริง:</span>
+                            <div class="space-y-1.5">
+                                <a href="https://www.skooldio.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 rounded-xl bg-slate-900/90 hover:bg-purple-600/30 hover:border-purple-500/50 border border-slate-800 text-xs text-slate-200 transition group">
+                                    <span class="font-bold text-slate-100 group-hover:text-purple-300"><i class="fa-solid fa-graduation-cap text-purple-400 mr-1.5"></i> Skooldio Academy</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-purple-300"></i>
+                                </a>
+                                <a href="https://futureskill.co" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 rounded-xl bg-slate-900/90 hover:bg-purple-600/30 hover:border-purple-500/50 border border-slate-800 text-xs text-slate-200 transition group">
+                                    <span class="font-bold text-slate-100 group-hover:text-purple-300"><i class="fa-solid fa-laptop-code text-purple-400 mr-1.5"></i> FutureSkill</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-purple-300"></i>
+                                </a>
+                                <a href="https://mooc.chula.ac.th" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 rounded-xl bg-slate-900/90 hover:bg-purple-600/30 hover:border-purple-500/50 border border-slate-800 text-xs text-slate-200 transition group">
+                                    <span class="font-bold text-slate-100 group-hover:text-purple-300"><i class="fa-solid fa-book-open text-purple-400 mr-1.5"></i> Chula MOOC</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-purple-300"></i>
+                                </a>
+                                <a href="https://www.coursera.org" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2 rounded-xl bg-slate-900/90 hover:bg-purple-600/30 hover:border-purple-500/50 border border-slate-800 text-xs text-slate-200 transition group">
+                                    <span class="font-bold text-slate-100 group-hover:text-purple-300"><i class="fa-solid fa-globe text-purple-400 mr-1.5"></i> Coursera Global</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-purple-300"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Intent Driven Simulator / Comparison Tool -->
+            <div class="glass-panel p-6 rounded-2xl space-y-6">
+                <div class="space-y-2">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-scale-balanced text-brand-400"></i> เปรียบเทียบ: ทำไม "คนละประเภทธุรกิจ" ถึงใช้โครงสร้าง UI เดียวกันไม่ได้?
+                    </h3>
+                    <p class="text-xs text-slate-300">ทดลองสลับประเภทธุรกิจด้านล่าง เพื่อดูความแตกต่างของ Intent, โครงสร้าง UI และปุ่ม Call-To-Action (CTA)</p>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <template x-for="type in archetypes" :key="type.id">
+                        <button @click="selectedSimType = type.id" :class="selectedSimType === type.id ? 'bg-brand-600 text-white border-brand-400 shadow-lg shadow-brand-500/20' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700 border-slate-700'" class="p-3.5 rounded-xl text-left border transition flex flex-col justify-between h-24">
+                            <div class="flex items-center justify-between w-full">
+                                <i :class="type.icon" class="text-lg"></i>
+                                <span class="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded bg-black/30" x-text="type.badge"></span>
+                            </div>
+                            <span class="text-xs font-bold" x-text="type.title"></span>
+                        </button>
+                    </template>
+                </div>
+
+                <!-- Simulation Output Display -->
+                <div class="glass-card p-6 rounded-2xl border border-brand-500/30 space-y-4 bg-slate-900/80" x-data="{ currentSim: archetypes.find(a => a.id === selectedSimType) }" x-effect="currentSim = archetypes.find(a => a.id === selectedSimType)">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center text-lg">
+                                <i :class="currentSim.icon"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base" x-text="currentSim.title"></h4>
+                                <p class="text-xs text-slate-400" x-text="currentSim.subtitle"></p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-slate-400 block">พฤติกรรมหลักของผู้ใช้</span>
+                            <span class="text-xs font-bold text-amber-400" x-text="currentSim.userBehavior"></span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                        <div class="space-y-1">
+                            <span class="text-[11px] font-semibold text-slate-400 uppercase">เป้าหมายหลัก (Business Goal)</span>
+                            <p class="text-xs text-slate-200 bg-slate-800/60 p-3 rounded-xl border border-slate-700/50" x-text="currentSim.businessGoal"></p>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-[11px] font-semibold text-slate-400 uppercase">องค์ประกอบ UI ที่ต้องเน้นหนัก</span>
+                            <p class="text-xs text-slate-200 bg-slate-800/60 p-3 rounded-xl border border-slate-700/50" x-text="currentSim.keyUIFocus"></p>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-[11px] font-semibold text-slate-400 uppercase">ปุ่ม CTA หลัก (Primary CTA)</span>
+                            <div class="p-2.5 rounded-xl border flex items-center justify-center font-bold text-xs" :class="currentSim.ctaClass">
+                                <span x-text="currentSim.primaryCTA"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ================= TAB: ORIENTATION SIMULATOR ================= -->
+        <section x-show="activeTab === 'simulator'" x-transition:enter="transition ease-out duration-300 transform opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" class="space-y-6">
+            <div class="glass-panel p-6 md:p-8 rounded-3xl space-y-6 border border-brand-500/20">
+                <div class="space-y-2">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/20 text-brand-300 text-xs font-semibold border border-brand-500/30">
+                        <i class="fa-solid fa-compass text-brand-400"></i> สถาปัตยกรรมเว็บไซต์ (Architecture Simulator)
+                    </span>
+                    <h2 class="text-xl md:text-3xl font-extrabold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> วิเคราะห์เป้าหมายธุรกิจเพื่อเลือก ประเภทเว็บไซต์ที่ถูกต้อง
+                    </h2>
+                    <p class="text-sm text-slate-300">เลือกโจทย์ทางธุรกิจของคุณ เพื่อให้ระบบคำนวณโครงสร้าง UI/UX และสถาปัตยกรรมเว็บไซต์ที่เหมาะสมที่สุด</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+                    <!-- Goal Selector List -->
+                    <div class="space-y-3">
+                        <label class="text-xs font-bold uppercase tracking-wider text-slate-300 block">1. เลือกเป้าหมายหลักทางธุรกิจ (Primary Objective)</label>
+                        <div class="space-y-3">
+                            <label @click="simGoal = 'sales'" :class="simGoal === 'sales' ? 'border-brand-500 bg-brand-500/10 shadow-lg shadow-brand-500/10' : 'border-slate-800 bg-slate-900/50 hover:border-slate-700'" class="flex items-center justify-between p-4 rounded-2xl border cursor-pointer transition">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg shrink-0">
+                                        <i class="fa-solid fa-cart-shopping"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold text-white">เน้นการขายสินค้าออนไลน์โดยตรง</p>
+                                        <p class="text-xs text-slate-400">มีสินค้าหลายรายการ รับชำระเงิน ตัดสต็อกทันที</p>
+                                    </div>
+                                </div>
+                                <input type="radio" name="goal" value="sales" class="hidden" x-model="simGoal">
+                            </label>
+
+                            <label @click="simGoal = 'lead'" :class="simGoal === 'lead' ? 'border-brand-500 bg-brand-500/10 shadow-lg shadow-brand-500/10' : 'border-slate-800 bg-slate-900/50 hover:border-slate-700'" class="flex items-center justify-between p-4 rounded-2xl border cursor-pointer transition">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-lg shrink-0">
+                                        <i class="fa-solid fa-headset"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold text-white">เน้นการเสนอบริการ & นัดหมาย (Lead Generation)</p>
+                                        <p class="text-xs text-slate-400">ต้องการให้ลูกค้ากรอกฟอร์มขอราคา นัดคุยงาน หรือติดต่อสอบถาม</p>
+                                    </div>
+                                </div>
+                                <input type="radio" name="goal" value="lead" class="hidden" x-model="simGoal">
+                            </label>
+
+                            <label @click="simGoal = 'branding'" :class="simGoal === 'branding' ? 'border-brand-500 bg-brand-500/10 shadow-lg shadow-brand-500/10' : 'border-slate-800 bg-slate-900/50 hover:border-slate-700'" class="flex items-center justify-between p-4 rounded-2xl border cursor-pointer transition">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-lg shrink-0">
+                                        <i class="fa-solid fa-building"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold text-white">เน้นสร้างภาพลักษณ์องค์กร & ความน่าเชื่อถือ</p>
+                                        <p class="text-xs text-slate-400">ข้อมูลบริษัท รายงานนักลงทุน ข่าว PR และรับสมัครงาน</p>
+                                    </div>
+                                </div>
+                                <input type="radio" name="goal" value="branding" class="hidden" x-model="simGoal">
+                            </label>
+
+                            <label @click="simGoal = 'learning'" :class="simGoal === 'learning' ? 'border-brand-500 bg-brand-500/10 shadow-lg shadow-brand-500/10' : 'border-slate-800 bg-slate-900/50 hover:border-slate-700'" class="flex items-center justify-between p-4 rounded-2xl border cursor-pointer transition">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center text-lg shrink-0">
+                                        <i class="fa-solid fa-graduation-cap"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold text-white">เน้นการสอน ขายคอร์ส หรือพอร์ทัลความรู้</p>
+                                        <p class="text-xs text-slate-400">มีระบบสมาชิก วิดีโอการเรียน และออกใบรับรอง</p>
+                                    </div>
+                                </div>
+                                <input type="radio" name="goal" value="learning" class="hidden" x-model="simGoal">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Recommendation Card -->
+                    <div class="glass-card p-6 rounded-3xl border border-slate-700/80 flex flex-col justify-between space-y-6 bg-slate-900/80">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-brand-400 uppercase tracking-widest block">ผลลัพธ์การวิเคราะห์ (Recommendation)</span>
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase" :class="archetypeData[recommendedType].badgeClass" x-text="archetypeData[recommendedType].category"></span>
+                            </div>
+                            
+                            <h3 class="text-2xl font-bold text-white" x-text="archetypeData[recommendedType].title"></h3>
+                            <p class="text-xs text-slate-300 leading-relaxed" x-text="archetypeData[recommendedType].description"></p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+                                <span class="text-xs font-semibold text-slate-400 flex items-center gap-1.5"><i class="fa-solid fa-arrow-up-right-from-square text-amber-400"></i> คลิกเพื่อเปิดดูตัวอย่างเว็บไซต์จริง:</span>
+                                <div class="flex flex-wrap gap-2 pt-1">
+                                    <template x-for="site in archetypeData[recommendedType].realWebsites" :key="site.url">
+                                        <a :href="site.url" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-brand-600 text-brand-300 hover:text-white text-xs font-medium border border-slate-700 transition">
+                                            <span x-text="site.name"></span>
+                                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                        </a>
+                                    </template>
+                                </div>
+                            </div>
+
+                            <button @click="activeArchetypeTab = recommendedType; activeTab = 'archetypes'" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-brand-600 via-indigo-600 to-cyan-500 hover:from-brand-500 hover:to-cyan-400 text-white font-bold text-xs sm:text-sm shadow-lg shadow-brand-500/25 transition flex items-center justify-center gap-2">
+                                <span>ดูสถาปัตยกรรมโครงสร้าง 4 เว็บไซต์ธุรกิจ</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB: OVERVIEW & TIME BREAKDOWN ================= -->
+        <section x-show="activeTab === 'overview'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" class="space-y-6">
+            
+            <!-- Hero Banner Section -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-brand-950 to-slate-900 border border-brand-500/20 p-6 md:p-10">
+                <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 max-w-3xl space-y-4">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/20 text-brand-300 text-xs font-semibold border border-brand-500/30">
+                        <i class="fa-solid fa-bullseye text-brand-400"></i> เป้าหมายหลักประจำสัปดาห์
+                    </span>
+                    <h2 class="text-2xl md:text-4xl font-extrabold text-white tracking-tight leading-tight">
+                        สร้างเว็บไซต์ธุรกิจที่ <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-400 via-indigo-300 to-cyan-400">ปิดการขายได้จริง</span> และดูพรีเมียมระดับสากล
+                    </h2>
+                    <p class="text-slate-300 text-sm md:text-base font-light leading-relaxed">
+                        ผู้เรียนเข้าใจโครงสร้างเว็บไซต์ธุรกิจ 4 โมเดลหลัก สามารถวิเคราะห์พฤติกรรมลูกค้า (User Journey) วางแผนโครงสร้าง UI/UX และกำหนดภาพกราฟิกจาก Photoshop เพื่อนำไปประกอบบน Google Sites และพัฒนาด้วย Code Embedding
+                    </p>
+                </div>
+            </div>
+
+            <!-- Time Allocation Tracker (180 Mins) -->
+            <div class="glass-panel p-6 rounded-2xl space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-stopwatch text-amber-400"></i> โครงสร้างสัดส่วนเวลา 4 ช่วง (รวม 180 นาที)
+                        </h3>
+                        <p class="text-xs text-slate-400">คลิกที่ช่วงเวลาเพื่อเข้าสู่เนื้อหาบทเรียนย่อยทันที</p>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs text-slate-300 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        รวมทั้งหมด: 3 ชั่วโมงเต็ม
+                    </div>
+                </div>
+
+                <!-- Timeline Bar Visualizer -->
+                <div class="h-4 w-full bg-slate-800 rounded-full overflow-hidden flex p-0.5 border border-slate-700">
+                    <div @click="activeTab = 'orientation'" class="h-full bg-amber-500 rounded-l cursor-pointer hover:brightness-125 transition" style="width: 11.11%" title="ช่วงที่ 1: 20 นาที (Orientation)"></div>
+                    <div @click="activeTab = 'archetypes'" class="h-full bg-brand-500 cursor-pointer hover:brightness-125 transition" style="width: 22.22%" title="ช่วงที่ 2: 40 นาที (Masterclass 4 เว็บ)"></div>
+                    <div class="h-full bg-emerald-500 cursor-pointer hover:brightness-125 transition" style="width: 50.00%" title="ช่วงที่ 3: 90 นาที (Workshop Deconstruct & Design)"></div>
+                    <div class="h-full bg-cyan-500 rounded-r cursor-pointer hover:brightness-125 transition" style="width: 16.67%" title="ช่วงที่ 4: 30 นาที (Presentation & Feedback)"></div>
+                </div>
+
+                <!-- Timeline Cards Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+                    <div @click="activeTab = 'orientation'" class="glass-card p-4 rounded-xl border-l-4 border-l-amber-500 hover:bg-slate-800/60 cursor-pointer transition space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/20">20 นาที</span>
+                            <i class="fa-solid fa-compass text-slate-500"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-100">ช่วงที่ 1: Customer Journey & Mindset</h4>
+                        <p class="text-xs text-slate-400 line-clamp-2">วิเคราะห์ความสำคัญ Customer Journey + ตัวอย่างเว็บไซต์จริง</p>
+                    </div>
+
+                    <div @click="activeTab = 'archetypes'" class="glass-card p-4 rounded-xl border-l-4 border-l-brand-500 hover:bg-slate-800/60 cursor-pointer transition space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-brand-400 bg-brand-500/10 px-2.5 py-0.5 rounded-full border border-brand-500/20">40 นาที</span>
+                            <i class="fa-solid fa-graduation-cap text-slate-500"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-100">ช่วงที่ 2: Masterclass 4 เว็บไซต์ธุรกิจ</h4>
+                        <p class="text-xs text-slate-400 line-clamp-2">เจาะลึก E-Commerce, Service, Corporate/B2B และ Education</p>
+                    </div>
+
+                    <div class="glass-card p-4 rounded-xl border-l-4 border-l-emerald-500 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">90 นาที</span>
+                            <i class="fa-solid fa-laptop-code text-slate-500"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-100">ช่วงที่ 3: Workshop "Deconstruct & Design"</h4>
+                        <p class="text-xs text-slate-400 line-clamp-2">วิเคราะห์เว็บจริง + วาด Sitemap Wireframe + ทำ Asset Blueprint</p>
+                    </div>
+
+                    <div class="glass-card p-4 rounded-xl border-l-4 border-l-cyan-500 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-cyan-400 bg-cyan-500/10 px-2.5 py-0.5 rounded-full border border-cyan-500/20">30 นาที</span>
+                            <i class="fa-solid fa-comments text-slate-500"></i>
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-100">ช่วงที่ 4: Presentation & Feedback</h4>
+                        <p class="text-xs text-slate-400 line-clamp-2">นำเสนอแผนผัง Sitemap + ถอดบทเรียนเตรียมกราฟิกใน Photoshop</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- The Power Trio Concept Card -->
+            <div class="glass-panel p-6 rounded-2xl space-y-6">
+                <div class="text-center max-w-2xl mx-auto space-y-2">
+                    <span class="text-xs font-bold text-brand-400 uppercase tracking-widest">การผสมผสานเครื่องมือระดับมืออาชีพ</span>
+                    <h3 class="text-xl md:text-2xl font-bold text-white">เครื่องมือ 3 ประสาน (The Power Trio)</h3>
+                    <p class="text-xs md:text-sm text-slate-400">สร้างเว็บไซต์ธุรกิจที่ทั้งเร็ว สวยงาม และทรงพลัง ด้วย 3 หัวใจหลัก</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-card p-5 rounded-2xl border border-slate-700/80 space-y-3 relative overflow-hidden group">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl font-bold border border-blue-500/20 group-hover:scale-110 transition duration-300">
+                            <i class="fa-brands fa-google"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold text-blue-400 uppercase">Infrastructure</span>
+                            <h4 class="text-lg font-bold text-white">Google Sites</h4>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            โครงสร้างหลักของเว็บไซต์ ทำหน้าที่เป็นเสาหลัก ใช้งานง่าย โหลดรวดเร็ว มีความปลอดภัยสูง และไม่มีค่าใช้จ่ายเรื่อง Server Hosting
+                        </p>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-2xl border border-slate-700/80 space-y-3 relative overflow-hidden group">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xl font-bold border border-indigo-500/20 group-hover:scale-110 transition duration-300">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold text-indigo-400 uppercase">Visual Excellence</span>
+                            <h4 class="text-lg font-bold text-white">Photoshop</h4>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            ตัวชูโรงด้านความสวยงาม แก้จุดอ่อนเว็บสำเร็จรูปทื่อๆ ทำภาพโปร่งใส (PNG), ไดคัทเงาสมจริง, และออกแบบ Banner ให้อยู่ใน Safe Zone
+                        </p>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-2xl border border-slate-700/80 space-y-3 relative overflow-hidden group">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-xl font-bold border border-cyan-500/20 group-hover:scale-110 transition duration-300">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold text-cyan-400 uppercase">Interactive Power</span>
+                            <h4 class="text-lg font-bold text-white">Code Embedding</h4>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            ทะลุข้อจำกัด Google Sites เพิ่มลูกเล่น HTML/CSS เช่น ปุ่มกดมีเอฟเฟกต์ Hover, ปุ่ม Chat ลอยติดหน้าจอ, หรือ สไลด์โชว์สินค้าแบบปรับแต่ง
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB: MASTERCLASS 4 ARCHETYPES ================= -->
+        <section x-show="activeTab === 'archetypes'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" class="space-y-8">
+            
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div>
+                    <span class="text-xs font-semibold text-brand-400 uppercase">ช่วงที่ 2 (40 นาที)</span>
+                    <h2 class="text-2xl font-bold text-white">Masterclass: คุณลักษณะเฉพาะของเว็บไซต์ 4 ประเภทหลัก</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-slate-400">เลือกประเภทเพื่อเจาะลึก:</span>
+                </div>
+            </div>
+
+            <!-- Archetype Tabs Bar -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <button @click="activeArchetypeTab = 'ecommerce'" :class="activeArchetypeTab === 'ecommerce' ? 'bg-ecommerce text-white border-pink-400 shadow-lg shadow-pink-500/20' : 'glass-card text-slate-300 hover:bg-slate-800 border-slate-700'" class="p-4 rounded-2xl border transition text-left flex items-center gap-3">
+                    <i class="fa-solid fa-cart-shopping text-xl"></i>
+                    <div>
+                        <span class="text-xs block opacity-80">1. ขายสินค้า</span>
+                        <span class="font-bold text-sm">E-Commerce</span>
+                    </div>
+                </button>
+
+                <button @click="activeArchetypeTab = 'service'" :class="activeArchetypeTab === 'service' ? 'bg-service text-slate-950 font-bold border-cyan-300 shadow-lg shadow-cyan-500/20' : 'glass-card text-slate-300 hover:bg-slate-800 border-slate-700'" class="p-4 rounded-2xl border transition text-left flex items-center gap-3">
+                    <i class="fa-solid fa-handshake text-xl"></i>
+                    <div>
+                        <span class="text-xs block opacity-80">2. บริการ/นัดหมาย</span>
+                        <span class="font-bold text-sm">Service & Lead</span>
+                    </div>
+                </button>
+
+                <button @click="activeArchetypeTab = 'corporate'" :class="activeArchetypeTab === 'corporate' ? 'bg-corporate text-white border-blue-400 shadow-lg shadow-blue-500/20' : 'glass-card text-slate-300 hover:bg-slate-800 border-slate-700'" class="p-4 rounded-2xl border transition text-left flex items-center gap-3">
+                    <i class="fa-solid fa-building text-xl"></i>
+                    <div>
+                        <span class="text-xs block opacity-80">3. องค์กร / B2B</span>
+                        <span class="font-bold text-sm">Corporate</span>
+                    </div>
+                </button>
+
+                <button @click="activeArchetypeTab = 'education'" :class="activeArchetypeTab === 'education' ? 'bg-education text-white border-purple-400 shadow-lg shadow-purple-500/20' : 'glass-card text-slate-300 hover:bg-slate-800 border-slate-700'" class="p-4 rounded-2xl border transition text-left flex items-center gap-3">
+                    <i class="fa-solid fa-graduation-cap text-xl"></i>
+                    <div>
+                        <span class="text-xs block opacity-80">4. คอร์สเรียน/สัมมนา</span>
+                        <span class="font-bold text-sm">Education</span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Detailed View per Archetype -->
+            <div class="glass-panel p-6 md:p-8 rounded-3xl space-y-8">
+                
+                <!-- Header Info -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-6" x-data="{ details: archetypeData[activeArchetypeTab] }" x-effect="details = archetypeData[activeArchetypeTab]">
+                    <div class="space-y-3 max-w-2xl">
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase" :class="details.badgeClass" x-text="details.category"></span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white" x-text="details.title"></h3>
+                        <p class="text-sm text-slate-300 leading-relaxed" x-text="details.description"></p>
+                        
+                        <!-- Interactive Website Links in Masterclass -->
+                        <div class="pt-2 flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-semibold text-slate-400">เว็บตัวอย่างจริง:</span>
+                            <template x-for="site in details.realWebsites" :key="site.url">
+                                <a :href="site.url" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-800/90 hover:bg-brand-600 text-brand-300 hover:text-white text-xs border border-slate-700 transition">
+                                    <span x-text="site.name"></span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-1 text-right min-w-[220px]">
+                        <span class="text-xs text-slate-400 block">เป้าหมายสูงสุด (Core Objective)</span>
+                        <span class="text-sm font-bold text-amber-400" x-text="details.coreObjective"></span>
+                    </div>
+                </div>
+
+                <!-- Customer Journey Matrix Table -->
+                <div class="space-y-4" x-data="{ details: archetypeData[activeArchetypeTab] }" x-effect="details = archetypeData[activeArchetypeTab]">
+                    <h4 class="text-base font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-table-cells text-brand-400"></i> ตารางวิเคราะห์ Customer Journey & ฟีเจอร์จำเป็น
+                    </h4>
+
+                    <div class="overflow-x-auto rounded-2xl border border-slate-800 custom-scrollbar">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead>
+                                <tr class="bg-slate-900/80 text-slate-300 border-b border-slate-800">
+                                    <th class="p-4 font-bold w-1/6">ระยะ (Stage)</th>
+                                    <th class="p-4 font-bold w-2/6">พฤติกรรม & สถานการณ์ตัวอย่าง</th>
+                                    <th class="p-4 font-bold w-3/6">องค์ประกอบ/ฟีเจอร์ที่เว็บไซต์ต้องมี</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800/60 bg-slate-950/40">
+                                <template x-for="stage in details.journeyTable" :key="stage.name">
+                                    <tr class="hover:bg-slate-800/30 transition">
+                                        <td class="p-4 font-bold align-top">
+                                            <span class="px-2.5 py-1 rounded-lg text-[11px] block text-center" :class="stage.tagClass" x-text="stage.name"></span>
+                                        </td>
+                                        <td class="p-4 align-top text-slate-300 leading-relaxed">
+                                            <p class="font-medium text-white mb-1" x-text="stage.behavior"></p>
+                                            <p class="text-slate-400 italic text-[11px]" x-text="'💡 ตัวอย่าง: ' + stage.example"></p>
+                                        </td>
+                                        <td class="p-4 align-top">
+                                            <ul class="space-y-1 text-slate-300">
+                                                <template x-for="feature in stage.features" :key="feature">
+                                                    <li class="flex items-start gap-1.5">
+                                                        <i class="fa-solid fa-circle-check text-emerald-400 text-[10px] mt-1"></i>
+                                                        <span x-text="feature"></span>
+                                                    </li>
+                                                </template>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Layout Architecture Breakdown (Homepage vs PDP/Detail) -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4" x-data="{ details: archetypeData[activeArchetypeTab], hpView: 'wireframe', dpView: 'wireframe' }" x-effect="details = archetypeData[activeArchetypeTab]">
+                    
+                    <!-- Homepage Anatomy -->
+                    <div class="glass-card p-5 rounded-2xl border border-slate-800 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between border-b border-slate-800 pb-3 gap-2">
+                            <h4 class="font-bold text-white text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-house text-brand-400"></i> โครงสร้างหน้าแรก (Homepage Layout)
+                            </h4>
+                            <div class="flex items-center bg-slate-900 rounded-lg p-1 border border-slate-800 text-[11px]">
+                                <button @click="hpView = 'wireframe'" :class="hpView === 'wireframe' ? 'bg-brand-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'" class="px-2.5 py-1 rounded-md transition flex items-center gap-1">
+                                    <i class="fa-solid fa-border-all"></i> ตัวอย่าง Wireframe
+                                </button>
+                                <button @click="hpView = 'list'" :class="hpView === 'list' ? 'bg-brand-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'" class="px-2.5 py-1 rounded-md transition flex items-center gap-1">
+                                    <i class="fa-solid fa-list-check"></i> รายการ Block
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- VISUAL WIREFRAME PREVIEW: HOMEPAGE -->
+                        <div x-show="hpView === 'wireframe'" x-transition class="space-y-3">
+                            <div class="p-3 bg-slate-950 rounded-xl border border-dashed border-slate-700/80 space-y-2.5 font-sans text-xs">
+                                
+                                <!-- E-COMMERCE HOMEPAGE WIREFRAME -->
+                                <template x-if="activeArchetypeTab === 'ecommerce'">
+                                    <div class="space-y-2">
+                                        <div class="p-2 bg-slate-900 rounded-lg border border-slate-800 flex items-center justify-between text-[11px]">
+                                            <span class="font-extrabold text-pink-400 flex items-center gap-1"><i class="fa-solid fa-bag-shopping"></i> BRAND</span>
+                                            <div class="w-1/2 h-5 bg-slate-800 rounded-md px-2 text-[10px] text-slate-500 flex items-center justify-between">
+                                                <span>ค้นหาสินค้า...</span>
+                                                <i class="fa-solid fa-magnifying-glass"></i>
+                                            </div>
+                                            <span class="text-pink-400"><i class="fa-solid fa-cart-shopping"></i> (3)</span>
+                                        </div>
+                                        <div class="h-28 rounded-lg bg-gradient-to-r from-pink-950/80 via-slate-900 to-pink-900/40 border border-pink-500/30 p-3 flex flex-col justify-center items-start space-y-1.5 relative overflow-hidden">
+                                            <span class="text-[9px] uppercase font-bold text-pink-400 bg-pink-500/20 px-1.5 py-0.5 rounded">MID-YEAR SALE</span>
+                                            <h5 class="text-xs font-extrabold text-white">ลดสูงสุด 50% ทุกหมวดหมู่</h5>
+                                            <span class="px-3 py-1 bg-pink-500 text-white rounded text-[10px] font-bold">ช้อปเลย →</span>
+                                        </div>
+                                        <div class="grid grid-cols-4 gap-1.5 text-center">
+                                            <div class="p-1.5 bg-slate-900 rounded-lg border border-slate-800 text-[10px] text-slate-300"><i class="fa-solid fa-shirt text-pink-400 block mb-0.5"></i>เสื้อผ้า</div>
+                                            <div class="p-1.5 bg-slate-900 rounded-lg border border-slate-800 text-[10px] text-slate-300"><i class="fa-solid fa-shoe-prints text-cyan-400 block mb-0.5"></i>รองเท้า</div>
+                                            <div class="p-1.5 bg-slate-900 rounded-lg border border-slate-800 text-[10px] text-slate-300"><i class="fa-solid fa-gem text-amber-400 block mb-0.5"></i>เครื่องประดับ</div>
+                                            <div class="p-1.5 bg-slate-900 rounded-lg border border-slate-800 text-[10px] text-slate-300"><i class="fa-solid fa-tags text-purple-400 block mb-0.5"></i>โปรโมชัน</div>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-2 pt-1">
+                                            <div class="p-2 bg-slate-900 rounded-lg border border-slate-800 space-y-1">
+                                                <div class="h-14 bg-slate-800 rounded flex items-center justify-center text-slate-600 text-lg"><i class="fa-solid fa-image"></i></div>
+                                                <div class="text-[10px] font-bold text-white truncate">สินค้าขายดี #1</div>
+                                                <div class="flex justify-between items-center text-[10px]">
+                                                    <span class="text-pink-400 font-bold">฿1,290</span>
+                                                    <span class="bg-pink-500/20 text-pink-300 text-[9px] px-1 rounded">+ ตะกร้า</span>
+                                                </div>
+                                            </div>
+                                            <div class="p-2 bg-slate-900 rounded-lg border border-slate-800 space-y-1">
+                                                <div class="h-14 bg-slate-800 rounded flex items-center justify-center text-slate-600 text-lg"><i class="fa-solid fa-image"></i></div>
+                                                <div class="text-[10px] font-bold text-white truncate">สินค้าขายดี #2</div>
+                                                <div class="flex justify-between items-center text-[10px]">
+                                                    <span class="text-pink-400 font-bold">฿890</span>
+                                                    <span class="bg-pink-500/20 text-pink-300 text-[9px] px-1 rounded">+ ตะกร้า</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <!-- SERVICE HOMEPAGE WIREFRAME -->
+                                <template x-if="activeArchetypeTab === 'service'">
+                                    <div class="space-y-2">
+                                        <div class="p-2 bg-slate-900 rounded-lg border border-slate-800 flex items-center justify-between text-[11px]">
+                                            <span class="font-extrabold text-cyan-400 flex items-center gap-1"><i class="fa-solid fa-briefcase"></i> AGENCY</span>
+                                            <span class="bg-cyan-500 text-slate-950 font-bold text-[9px] px-2 py-0.5 rounded">ขอใบเสนอราคา</span>
+                                        </div>
+                                        <div class="p-3 rounded-lg bg-gradient-to-r from-cyan-950/80 to-slate-900 border border-cyan-500/30 grid grid-cols-5 gap-2 items-center">
+                                            <div class="col-span-3 space-y-1">
+                                                <h5 class="text-xs font-bold text-white">ยกระดับธุรกิจของคุณด้วยทีมมืออาชีพ</h5>
+                                                <p class="text-[9px] text-slate-400">บริการออกแบบ & พัฒนาครบวงจร</p>
+                                                <span class="inline-block px-2 py-0.5 bg-cyan-500 text-slate-950 rounded text-[9px] font-bold">นัดคุยงานฟรี →</span>
+                                            </div>
+                                            <div class="col-span-2 p-2 bg-slate-900/90 rounded border border-slate-700 space-y-1 text-[9px]">
+                                                <span class="font-bold text-cyan-400 block">ฝากข้อมูลติดต่อ</span>
+                                                <div class="h-3 bg-slate-800 rounded"></div>
+                                                <div class="h-3 bg-slate-800 rounded"></div>
+                                                <div class="h-3 bg-cyan-500/30 rounded text-center text-cyan-300 text-[8px] font-bold">ส่งข้อมูล</div>
+                                            </div>
+                                        </div>
+                                        <div class="p-1.5 bg-slate-900 rounded border border-slate-800 flex justify-around text-[10px] text-slate-500">
+                                            <span>LOGO A</span><span>LOGO B</span><span>LOGO C</span><span>LOGO D</span>
+                                        </div>
+                                        <div class="grid grid-cols-3 gap-1.5 pt-1">
+                                            <div class="p-2 bg-slate-900 rounded border border-slate-800 space-y-1">
+                                                <i class="fa-solid fa-code text-cyan-400 text-xs"></i>
+                                                <div class="text-[9px] font-bold text-white">Web Dev</div>
+                                                <div class="h-1 bg-slate-800 rounded"></div>
+                                            </div>
+                                            <div class="p-2 bg-slate-900 rounded border border-slate-800 space-y-1">
+                                                <i class="fa-solid fa-palette text-amber-400 text-xs"></i>
+                                                <div class="text-[9px] font-bold text-white">UX/UI</div>
+                                                <div class="h-1 bg-slate-800 rounded"></div>
+                                            </div>
+                                            <div class="p-2 bg-slate-900 rounded border border-slate-800 space-y-1">
+                                                <i class="fa-solid fa-bullhorn text-emerald-400 text-xs"></i>
+                                                <div class="text-[9px] font-bold text-white">Marketing</div>
+                                                <div class="h-1 bg-slate-800 rounded"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <!-- CORPORATE HOMEPAGE WIREFRAME -->
+                                <template x-if="activeArchetypeTab === 'corporate'">
+                                    <div class="space-y-2">
+                                        <div class="p-2 bg-slate-900 rounded-lg border border-slate-800 flex items-center justify-between text-[11px]">
+                                            <span class="font-extrabold text-blue-400 flex items-center gap-1"><i class="fa-solid fa-building-columns"></i> ENTERPRISE</span>
+                                            <div class="flex gap-2 text-[9px] text-slate-400">
+                                                <span>เกี่ยวกับเรา</span><span>ธุรกิจ</span><span>นักลงทุน</span>
+                                            </div>
+                                        </div>
+                                        <div class="h-28 rounded-lg bg-gradient-to-r from-blue-950 via-slate-900 to-slate-950 border border-blue-500/30 p-3 flex flex-col justify-center items-center text-center space-y-1 relative">
+                                            <span class="text-[8px] bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded-full border border-blue-500/30">วิสัยทัศน์องค์กร 2026</span>
+                                            <h5 class="text-xs font-extrabold text-white">นวัตกรรมเพื่อความยั่งยืนระดับสากล</h5>
+                                            <p class="text-[9px] text-slate-400">สร้างคุณค่าให้สังคมและผู้ถือหุ้นอย่างมั่นคง</p>
+                                        </div>
+                                        <div class="grid grid-cols-4 gap-1 text-center">
+                                            <div class="p-1.5 bg-slate-900 rounded border border-slate-800">
+                                                <div class="text-xs font-bold text-blue-400">30+</div>
+                                                <div class="text-[8px] text-slate-400">ปีที่มั่นคง</div>
+                                            </div>
+                                            <div class="p-1.5 bg-slate-900 rounded border border-slate-800">
+                                                <div class="text-xs font-bold text-emerald-400">50+</div>
+                                                <div class="text-[8px] text-slate-400">ประเทศ</div>
+                                            </div>
+                                            <div class="p-1.5 bg-slate-900 rounded border border-slate-800">
+                                                <div class="text-xs font-bold text-amber-400">ESG</div>
+                                                <div class="text-[8px] text-slate-400">ระดับ A+</div>
+                                            </div>
+                                            <div class="p-1.5 bg-slate-900 rounded border border-slate-800">
+                                                <div class="text-xs font-bold text-cyan-400">10K+</div>
+                                                <div class="text-[8px] text-slate-400">บุคลากร</div>
+                                            </div>
+                                        </div>
+                                        <div class="p-2 bg-slate-900 rounded border border-slate-800 space-y-1">
+                                            <div class="flex justify-between items-center text-[9px]">
+                                                <span class="font-bold text-white"><i class="fa-solid fa-newspaper text-blue-400 mr-1"></i> ข่าวสารและผลประกอบการ</span>
+                                                <span class="text-blue-400">อ่านทั้งหมด →</span>
+                                            </div>
+                                            <div class="h-2.5 bg-slate-800 rounded"></div>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <!-- EDUCATION HOMEPAGE WIREFRAME -->
+                                <template x-if="activeArchetypeTab === 'education'">
+                                    <div class="space-y-2">
+                                        <div class="p-2 bg-slate-900 rounded-lg border border-slate-800 flex items-center justify-between text-[11px]">
+                                            <span class="font-extrabold text-purple-400 flex items-center gap-1"><i class="fa-solid fa-graduation-cap"></i> ACADEMY</span>
+                                            <span class="bg-purple-600 text-white font-bold text-[9px] px-2 py-0.5 rounded">เข้าสู่ระบบ</span>
+                                        </div>
+                                        <div class="p-3 rounded-lg bg-gradient-to-r from-purple-950/80 via-slate-900 to-indigo-950/60 border border-purple-500/30 space-y-2 text-center">
+                                            <h5 class="text-xs font-extrabold text-white">อัปสกิลสู่อนาคต กับคอร์สระดับมืออาชีพ</h5>
+                                            <div class="h-6 bg-slate-900 rounded-lg border border-purple-500/40 px-2 flex items-center justify-between text-[9px] text-slate-400">
+                                                <span>ค้นหาคอร์ส เช่น Python, UX Design...</span>
+                                                <span class="bg-purple-600 text-white px-1.5 py-0.5 rounded text-[8px] font-bold">ค้นหา</span>
+                                            </div>
+                                        </div>
+                                        <div class="flex gap-1 overflow-x-auto text-[9px]">
+                                            <span class="px-2 py-0.5 bg-purple-500/20 text-purple-300 rounded border border-purple-500/30 whitespace-nowrap">Data Science</span>
+                                            <span class="px-2 py-0.5 bg-slate-900 text-slate-400 rounded border border-slate-800 whitespace-nowrap">UX/UI Design</span>
+                                            <span class="px-2 py-0.5 bg-slate-900 text-slate-400 rounded border border-slate-800 whitespace-nowrap">Web Dev</span>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-2 pt-1">
+                                            <div class="p-2 bg-slate-900 rounded border border-slate-800 space-y-1">
+                                                <div class="h-12 bg-slate-800 rounded relative flex items-center justify-center text-purple-400">
+                                                    <i class="fa-solid fa-circle-play text-lg"></i>
+                                                </div>
+                                                <div class="text-[9px] font-bold text-white truncate">Full-stack Bootcamp</div>
+                                                <div class="flex justify-between text-[8px] text-slate-400">
+                                                    <span>★ 4.9 (1.2k)</span>
+                                                    <span class="text-purple-400 font-bold">฿1,590</span>
+                                                </div>
+                                            </div>
+                                            <div class="p-2 bg-slate-900 rounded border border-slate-800 space-y-1">
+                                                <div class="h-12 bg-slate-800 rounded relative flex items-center justify-center text-purple-400">
+                                                    <i class="fa-solid fa-circle-play text-lg"></i>
+                                                </div>
+                                                <div class="text-[9px] font-bold text-white truncate">UI/UX Masterclass</div>
+                                                <div class="flex justify-between text-[8px] text-slate-400">
+                                                    <span>★ 4.8 (850)</span>
+                                                    <span class="text-purple-400 font-bold">฿1,290</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+
+                            </div>
+                        </div>
+
+                        <!-- LIST VIEW OF BLOCKS -->
+                        <div x-show="hpView === 'list'" x-transition class="space-y-2 text-xs">
+                            <template x-for="(block, idx) in details.homepageBlocks" :key="idx">
+                                <div class="p-3 bg-slate-900/90 rounded-xl border border-slate-800 flex items-start gap-3">
+                                    <span class="w-6 h-6 rounded-lg bg-brand-500/20 text-brand-400 font-bold text-xs flex items-center justify-center shrink-0" x-text="idx+1"></span>
+                                    <div class="space-y-1">
+                                        <h5 class="font-bold text-white text-xs" x-text="block.name"></h5>
+                                        <p class="text-[11px] text-slate-400" x-text="block.desc"></p>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- Inner / Detail Page Anatomy -->
+                    <div class="glass-card p-5 rounded-2xl border border-slate-800 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between border-b border-slate-800 pb-3 gap-2">
+                            <h4 class="font-bold text-white text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-file-code text-cyan-400"></i> โครงสร้างหน้ารายละเอียด (Detail / PDP Layout)
+                            </h4>
+                            <div class="flex items-center bg-slate-900 rounded-lg p-1 border border-slate-800 text-[11px]">
+                                <button @click="dpView = 'wireframe'" :class="dpView === 'wireframe' ? 'bg-brand-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'" class="px-2.5 py-1 rounded-md transition flex items-center gap-1">
+                                    <i class="fa-solid fa-border-all"></i> ตัวอย่าง Wireframe
+                                </button>
+                                <button @click="dpView = 'list'" :class="dpView === 'list' ? 'bg-brand-600 text-white font-bold' : 'text-slate-400 hover:text-slate-200'" class="px-2.5 py-1 rounded-md transition flex items-center gap-1">
+                                    <i class="fa-solid fa-list-check"></i> รายการ Block
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- LIST VIEW OF DETAIL BLOCKS -->
+                        <div x-show="dpView === 'list'" x-transition class="space-y-2 text-xs">
+                            <template x-for="(block, idx) in details.detailBlocks" :key="idx">
+                                <div class="p-3 bg-slate-900/90 rounded-xl border border-slate-800 flex items-start gap-3">
+                                    <span class="w-6 h-6 rounded-lg bg-cyan-500/20 text-cyan-400 font-bold text-xs flex items-center justify-center shrink-0" x-text="idx+1"></span>
+                                    <div class="space-y-1">
+                                        <h5 class="font-bold text-white text-xs" x-text="block.name"></h5>
+                                        <p class="text-[11px] text-slate-400" x-text="block.desc"></p>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- VISUAL WIREFRAME PREVIEW: DETAIL -->
+                        <div x-show="dpView === 'wireframe'" x-transition class="space-y-3">
+                            <div class="p-3 bg-slate-950 rounded-xl border border-dashed border-slate-700/80 space-y-2 font-sans text-xs">
+                                <div class="p-2 bg-slate-900 rounded border border-slate-800 text-[10px] text-slate-400">
+                                    หน้าแรก > หมวดหมู่สินค้า > <span class="text-white">หน้ารายละเอียด</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2 pt-1">
+                                    <div class="h-32 bg-slate-900 rounded-lg border border-slate-800 flex items-center justify-center text-slate-600 text-2xl">
+                                        <i class="fa-solid fa-image"></i>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <h5 class="font-bold text-white text-xs">ชื่อสินค้า/บริการแบบรายละเอียด</h5>
+                                        <div class="text-amber-400 font-bold text-sm">฿1,890</div>
+                                        <div class="space-y-1 text-[9px] text-slate-400">
+                                            <div class="h-2 bg-slate-800 rounded"></div>
+                                            <div class="h-2 bg-slate-800 rounded w-3/4"></div>
+                                        </div>
+                                        <div class="pt-2">
+                                            <button class="w-full py-1.5 bg-brand-600 text-white font-bold rounded text-[10px]">สั่งซื้อ/ขอใบเสนอราคา</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: RESEARCH KEYWORDS & BENCHMARKING ================= -->
+        <section x-show="activeTab === 'resources'" x-transition:enter="transition ease-out duration-300" class="space-y-6">
+            
+            <!-- Hero Banner: Research Keywords -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-rose-950/80 to-slate-900 border-2 border-rose-500/30 p-6 md:p-8 shadow-2xl">
+                <div class="absolute -right-10 -top-10 w-80 h-80 bg-rose-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/20 text-rose-300 text-xs font-extrabold border border-rose-500/40 shadow-sm">
+                            <i class="fa-brands fa-youtube text-rose-400 text-sm"></i> 3. คีย์เวิร์ดวิจัย & คลังไอเดียวิเคราะห์ UI/UX
+                        </span>
+                        <span class="text-xs text-slate-300 bg-slate-800/80 px-3 py-1 rounded-xl border border-slate-700">
+                            <i class="fa-solid fa-magnifying-glass text-amber-400 mr-1.5"></i> Design Benchmarking & Inspiration
+                        </span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight">
+                            ค้นพบเคสศึกษา & เทรนด์การออกแบบระดับโลก <span class="bg-clip-text text-transparent bg-gradient-to-r from-rose-400 via-pink-300 to-amber-300">(Research Keywords)</span>
+                        </h2>
+                        <p class="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed max-w-4xl">
+                            ใช้คีย์เวิร์ดวิจัยเฉพาะทางภาษาอังกฤษเหล่านี้ ในการค้นหาคลิปวิดีโอตัวอย่าง เคสศึกษา และแนวทางการออกแบบ UI/UX บน YouTube, Dribbble, Pinterest และ Google เพื่อนำมาประยุกต์ใช้กับเว็บไซต์ธุรกิจของคุณ
+                        </p>
+                    </div>
+
+                    <!-- Quick Interactive Search & Filter Bar -->
+                    <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <!-- Category Filter Pills -->
+                        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 custom-scrollbar flex-1">
+                            <button @click="researchCategory = 'all'" :class="researchCategory === 'all' ? 'bg-rose-600 text-white font-bold' : 'bg-slate-800/80 text-slate-400 hover:text-slate-200'" class="px-3 py-1.5 rounded-xl text-xs whitespace-nowrap transition">
+                                ทั้งหมด (<span x-text="researchKeywords.length"></span>)
+                            </button>
+                            <button @click="researchCategory = 'ecommerce'" :class="researchCategory === 'ecommerce' ? 'bg-pink-600 text-white font-bold' : 'bg-slate-800/80 text-slate-400 hover:text-slate-200'" class="px-3 py-1.5 rounded-xl text-xs whitespace-nowrap transition">
+                                E-Commerce
+                            </button>
+                            <button @click="researchCategory = 'service'" :class="researchCategory === 'service' ? 'bg-cyan-600 text-white font-bold' : 'bg-slate-800/80 text-slate-400 hover:text-slate-200'" class="px-3 py-1.5 rounded-xl text-xs whitespace-nowrap transition">
+                                Service & Lead
+                            </button>
+                            <button @click="researchCategory = 'corporate'" :class="researchCategory === 'corporate' ? 'bg-blue-600 text-white font-bold' : 'bg-slate-800/80 text-slate-400 hover:text-slate-200'" class="px-3 py-1.5 rounded-xl text-xs whitespace-nowrap transition">
+                                Corporate & B2B
+                            </button>
+                            <button @click="researchCategory = 'education'" :class="researchCategory === 'education' ? 'bg-purple-600 text-white font-bold' : 'bg-slate-800/80 text-slate-400 hover:text-slate-200'" class="px-3 py-1.5 rounded-xl text-xs whitespace-nowrap transition">
+                                Education & LMS
+                            </button>
+                            <button @click="researchCategory = 'code'" :class="researchCategory === 'code' ? 'bg-amber-600 text-white font-bold' : 'bg-slate-800/80 text-slate-400 hover:text-slate-200'" class="px-3 py-1.5 rounded-xl text-xs whitespace-nowrap transition">
+                                Code Embeds & Sites
+                            </button>
+                        </div>
+
+                        <!-- Live Search Input -->
+                        <div class="relative shrink-0 sm:w-64">
+                            <input type="text" x-model="researchQuery" placeholder="พิมพ์ค้นหาคีย์เวิร์ด..." class="w-full bg-slate-950/90 border border-slate-700/80 rounded-xl px-3.5 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-rose-500">
+                            <i class="fa-solid fa-magnifying-glass absolute right-3 top-2.5 text-slate-500 text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Keyword Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <template x-for="item in filteredResearchKeywords" :key="item.id">
+                    <div class="glass-card p-5 rounded-2xl border transition duration-300 flex flex-col justify-between space-y-4 hover:border-slate-600" :class="item.borderClass">
+                        
+                        <!-- Top Header Info -->
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider" :class="item.badgeClass" x-text="item.categoryLabel"></span>
+                                <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
+                                    <i class="fa-solid fa-tags text-slate-500 text-[10px]"></i>
+                                    <span x-text="item.platform"></span>
+                                </div>
+                            </div>
+
+                            <!-- Keyword Copy Box -->
+                            <div class="p-3 bg-slate-950/90 rounded-xl border border-slate-800 flex items-center justify-between gap-2 group">
+                                <code class="text-xs font-bold text-amber-300 font-mono break-all" x-text="item.keyword"></code>
+                                <button @click="copyToClipboard(item.keyword)" title="คัดลอกคีย์เวิร์ด" class="px-2.5 py-1 bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white rounded-lg text-xs font-medium border border-slate-700 transition shrink-0 flex items-center gap-1">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span>ก๊อปปี้</span>
+                                </button>
+                            </div>
+
+                            <!-- Thai Description -->
+                            <div class="space-y-1">
+                                <h4 class="text-sm font-bold text-white flex items-center gap-1.5">
+                                    <i :class="item.icon" class="text-xs"></i>
+                                    <span x-text="item.title"></span>
+                                </h4>
+                                <p class="text-xs text-slate-300 leading-relaxed" x-text="item.description"></p>
+                            </div>
+
+                            <!-- Benchmarking Points Checklist -->
+                            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800/80 space-y-1.5">
+                                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block flex items-center gap-1">
+                                    <i class="fa-solid fa-bullseye text-amber-400"></i> สิ่งที่ควรสังเกตขณะศึกษาดูงาน:
+                                </span>
+                                <ul class="space-y-1 text-xs text-slate-300">
+                                    <template x-for="point in item.benchmarks" :key="point">
+                                        <li class="flex items-start gap-1.5 text-[11px]">
+                                            <i class="fa-solid fa-check text-emerald-400 text-[10px] mt-0.5"></i>
+                                            <span x-text="point"></span>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Action Launch Buttons -->
+                        <div class="pt-2 border-t border-slate-800/80 flex items-center gap-2">
+                            <a :href="'https://www.youtube.com/results?search_query=' + encodeURIComponent(item.keyword)" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 text-xs font-bold text-center transition flex items-center justify-center gap-1.5">
+                                <i class="fa-brands fa-youtube"></i>
+                                <span>ค้นหาบน YouTube</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+
+                            <a :href="'https://www.google.com/search?q=' + encodeURIComponent(item.keyword)" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs font-bold text-center transition flex items-center justify-center gap-1">
+                                <i class="fa-brands fa-google"></i>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+
+                    </div>
+                </template>
+            </div>
+
+            <!-- Empty Search Fallback -->
+            <div x-show="filteredResearchKeywords.length === 0" class="glass-panel p-8 text-center rounded-2xl space-y-3">
+                <i class="fa-solid fa-magnifying-glass text-3xl text-slate-500"></i>
+                <p class="text-sm text-slate-300">ไม่พบคำค้นหาที่ตรงกับ "<span x-text="researchQuery" class="text-amber-400 font-bold"></span>"</p>
+                <button @click="researchQuery = ''; researchCategory = 'all'" class="px-4 py-2 bg-brand-600 text-white rounded-xl text-xs font-bold">ล้างคำค้นหา</button>
+            </div>
+
+            <!-- Interactive Search Prompt Helper Box -->
+            <div class="glass-panel p-6 rounded-3xl space-y-4 border border-brand-500/20">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-base">เทคนิคการสืบค้นข้อมูลดีไซน์อย่างมืออาชีพ (Research Tips)</h4>
+                        <p class="text-xs text-slate-400">วิธีค้นหาไอเดียเว็บไซต์เพิ่มเติมผ่าน Pinterest, Dribbble และ Behance</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                    <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 space-y-1">
+                        <span class="font-bold text-pink-400 block"><i class="fa-brands fa-dribbble mr-1"></i> Dribbble & Behance:</span>
+                        <p class="text-slate-300">ใช้คำค้นหา + "UI Kit", "Design System", "Case Study" เช่น <code class="text-amber-300 font-mono text-[10px]">SaaS Landing Page Dribbble</code></p>
+                    </div>
+                    <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 space-y-1">
+                        <span class="font-bold text-rose-400 block"><i class="fa-brands fa-pinterest mr-1"></i> Pinterest Board:</span>
+                        <p class="text-slate-300">สร้างบอร์ดเก็บภาพอ้างอิงแยกตามเซกชัน เช่น Hero Banner layout, Pricing table design</p>
+                    </div>
+                    <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-800 space-y-1">
+                        <span class="font-bold text-cyan-400 block"><i class="fa-solid fa-globe mr-1"></i> Web Inspiration Sites:</span>
+                        <p class="text-slate-300">เข้าชมเว็บรวบรวมงานจริงระดับโลก เช่น Awwwards, Lapa.ninja, Land-book, One Page Love</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Alpine.js Application Logic -->
+    <script>
+        function courseApp() {
+            return {
+                activeTab: 'orientation',
+                selectedSimType: 'ecommerce',
+                simGoal: 'sales',
+                recommendedType: 'ecommerce',
+                activeArchetypeTab: 'ecommerce',
+                researchCategory: 'all',
+                researchQuery: '',
+                toast: {
+                    show: false,
+                    message: ''
+                },
+                showToast(msg) {
+                    this.toast.message = msg;
+                    this.toast.show = true;
+                    setTimeout(() => {
+                        this.toast.show = false;
+                    }, 3000);
+                },
+                copyToClipboard(text) {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(text);
+                        this.showToast('คัดลอกคีย์เวิร์ด "' + text + '" แล้ว!');
+                    } else {
+                        const el = document.createElement('textarea');
+                        el.value = text;
+                        document.body.appendChild(el);
+                        el.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(el);
+                        this.showToast('คัดลอกคีย์เวิร์ดเรียบร้อย!');
+                    }
+                },
+                archetypes: [
+                    { id: 'ecommerce', title: '1. E-Commerce (ขายสินค้า)', subtitle: 'เน้นความเร็ว ปิดการขายง่าย', userBehavior: 'เปรียบเทียบราคา สเปก และความน่าเชื่อถือ', businessGoal: 'เพิ่มยอดขาย รับชำระเงิน ตัดสต็อกทันที', keyUIFocus: 'ระบบกรองสินค้า, ตะกร้าสินค้า, รีวิวลูกค้า', primaryCTA: 'สั่งซื้อเลย / หยิบใส่ตะกร้า', ctaClass: 'bg-pink-600 text-white border-pink-500', icon: 'fa-solid fa-cart-shopping', badge: 'E-Com' },
+                    { id: 'service', title: '2. Service & Lead (บริการ)', subtitle: 'เน้นนัดหมาย ขอใบเสนอราคา', userBehavior: 'พิจารณาผลงาน (Portfolio) ความเชี่ยวชาญ', businessGoal: 'เก็บข้อมูลติดต่อ (Lead Generation)', keyUIFocus: 'ฟอร์มกรอกข้อมูล, ตารางราคา, Case Study', primaryCTA: 'ขอใบเสนอราคา / นัดคุยงาน', ctaClass: 'bg-cyan-500 text-slate-950 border-cyan-400 font-bold', icon: 'fa-solid fa-handshake', badge: 'Lead' },
+                    { id: 'corporate', title: '3. Corporate (องค์กร/B2B)', subtitle: 'เน้นภาพลักษณ์ ความมั่นคง', userBehavior: 'ตรวจสอบประวัติบริษัท ข้อมูลนักลงทุน ข่าว PR', businessGoal: 'สร้างความน่าเชื่อถือ พันธมิตร B2B', keyUIFocus: 'วิสัยทัศน์องค์กร, ทีมผู้บริหาร, ข่าวสาร', primaryCTA: 'ติดต่อฝ่ายขาย / ติดต่อเรา', ctaClass: 'bg-blue-600 text-white border-blue-500', icon: 'fa-solid fa-building', badge: 'B2B' },
+                    { id: 'education', title: '4. Education (คอร์สเรียน)', subtitle: 'เน้นสารบัญบทเรียน ตัวอย่างฟรี', userBehavior: 'ดูหลักสูตร ผู้สอน และรีวิวผู้เรียนเก่า', businessGoal: 'ลงทะเบียนเรียน / สมัครสมาชิก', keyUIFocus: 'สารบัญวิชา, วิดีโอตัวอย่าง, รีวิว', primaryCTA: 'สมัครเรียน / ซื้อคอร์ส', ctaClass: 'bg-purple-600 text-white border-purple-500', icon: 'fa-solid fa-graduation-cap', badge: 'Edu' }
+                ],
+                archetypeData: {
+                    ecommerce: {
+                        category: 'E-Commerce',
+                        badgeClass: 'bg-pink-500/20 text-pink-300 border border-pink-500/30',
+                        title: 'เว็บไซต์ขายสินค้าออนไลน์ (E-Commerce Website)',
+                        description: 'มุ่งเน้นกระบวนการสั่งซื้อที่รวดเร็ว โครงสร้างข้อมูลสินค้าชัดเจน และรองรับการค้นหา/ตัวกรอง',
+                        coreObjective: 'เพิ่มยอดขายอัตโนมัติ (Automated Sales)',
+                        realWebsites: [
+                            { name: 'Shopee TH', url: 'https://shopee.co.th' },
+                            { name: 'Pomelo Fashion', url: 'https://www.pomelofashion.com' },
+                            { name: 'Central Online', url: 'https://www.central.co.th' },
+                            { name: 'Apple Store TH', url: 'https://www.apple.com/th' }
+                        ],
+                        journeyTable: [
+                            { name: 'Discovery', tagClass: 'bg-amber-500/20 text-amber-300 border border-amber-500/30', behavior: 'ผู้ใช้ค้นหาสินค้าที่สนใจ หรือเข้าผ่านโฆษณา/โปรโมชัน', example: 'กดเข้าหน้าเว็บจาก Banner ลดราคา 50%', features: ['Hero Banner โปรโมชันเด็ด', 'ระบบค้นหาสินค้าอัจฉริยะ', 'หมวดหมู่สินค้าหลัก'] },
+                            { name: 'Consideration', tagClass: 'bg-brand-500/20 text-brand-300 border border-brand-500/30', behavior: 'เปรียบเทียบสเปก ราคา ตัวเลือกสี/ไซส์ และดูรีวิวผู้ใช้จริง', example: 'เลื่อนดูภาพสินค้าหลายมุม และอ่านรีวิว 5 ดาว', features: ['Gallery ภาพ/วิดีโอสินค้า high-res', 'ระบบกรองสินค้า (Filter/Sort)', 'Section รีวิวจากผู้ซื้อจริง'] },
+                            { name: 'Decision', tagClass: 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30', behavior: 'ตัดสินใจซื้อและต้องการชำระเงินที่ง่าย ปลอดภัย', example: 'กดใส่ตะกร้า เลือกวิธีชำระเงิน และกรอกที่อยู่จัดส่ง', features: ['ปุ่ม Add to Cart / Buy Now ลอยเด่น', 'ระบบ Checkout ชำระเงินหลากหลาย', 'Badge การันตีความปลอดภัย/การคืนสินค้า'] }
+                        ],
+                        homepageBlocks: [
+                            { name: 'Top Bar & Sticky Nav', desc: 'แถบประกาศโปรโมชัน + เมนูลัด + ช่องค้นหา + ตะกร้าสินค้า' },
+                            { name: 'Hero Banner Slider', desc: 'แบนเนอร์ใหญ่โชว์โปรโมชันประจำเดือน / คอลเลกชันใหม่' },
+                            { name: 'Category Grid', desc: 'ไอคอนหรือการ์ดหมวดหมู่สินค้า ยอดนิยม' },
+                            { name: 'Flash Sale / Featured Products', desc: 'สินค้าขายดีนับถอยหลัง หรือสินค้าราคาพิเศษ' },
+                            { name: 'Social Proof & Reviews', desc: 'รีวิวภาพถ่ายจากลูกค้า + คะแนนดาว' }
+                        ],
+                        detailBlocks: [
+                            { name: 'Breadcrumbs & Title', desc: 'เส้นทางหมวดหมู่ + ชื่อสินค้าเด่นชัด' },
+                            { name: 'Product Gallery & Variant Picker', desc: 'ภาพสไลด์สินค้า + ปุ่มเลือก สี/ไซส์/จำนวน' },
+                            { name: 'Primary CTA Panel', desc: 'ปุ่มเพิ่มลงตะกร้า + ปุ่มซื้อทันที' },
+                            { name: 'Product Description & Specs', desc: 'รายละเอียดสเปก ตารางไซส์ คุณสมบัติ' },
+                            { name: 'Related Products', desc: 'สินค้าที่เกี่ยวข้องหรือสินค้าที่คุณอาจชอบ' }
+                        ]
+                    },
+                    service: {
+                        category: 'Service & Lead',
+                        badgeClass: 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30',
+                        title: 'เว็บไซต์บริการและรวบรวมลูกค้ามุ่งหวัง (Service & Lead Generation Website)',
+                        description: 'เน้นการสร้างความน่าเชื่อถือ แสดงผลงาน (Portfolio) และกระตุ้นให้ลูกค้ากรอกฟอร์มติดต่อหรือนัดหมาย',
+                        coreObjective: 'เก็บข้อมูลลูกค้ามุ่งหวัง (Generate High-Value Leads)',
+                        realWebsites: [
+                            { name: 'Seven Peaks Software', url: 'https://sevenpeakssoftware.com' },
+                            { name: 'Fastwork TH', url: 'https://fastwork.co' },
+                            { name: 'Designil Media', url: 'https://www.designil.com' },
+                            { name: 'Agoda Booking', url: 'https://www.agoda.com' }
+                        ],
+                        journeyTable: [
+                            { name: 'Discovery', tagClass: 'bg-amber-500/20 text-amber-300 border border-amber-500/30', behavior: 'ผู้ใช้ค้นหาทางออกหรือบริการเฉพาะทางที่แก้ไขปัญหาได้', example: 'ค้นหา "บริษัทรับทำเว็บไซต์ UX/UI"', features: ['Value Proposition Headline เด่นชัด', 'ปุ่มนัดปรึกษา/ขอใบเสนอราคา', 'ภาพรวมบริการหลัก'] },
+                            { name: 'Consideration', tagClass: 'bg-brand-500/20 text-brand-300 border border-brand-500/30', behavior: 'ประเมินความเชี่ยวชาญ ดูผลงานเก่า (Portfolio) และขั้นตอนทำงาน', example: 'เลื่อนดู Case Study และตราโลโก้ลูกค้าเดิม', features: ['Gallery ผลงาน/Case Studies', 'ตารางแพ็กเกจ/ราคาเริ่มต้น', 'รีวิวความประทับใจจากลูกค้า'] },
+                            { name: 'Decision', tagClass: 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30', behavior: 'ต้องการกรอกข้อมูลติดต่อหรือนัดคุยรายละเอียดโครงการ', example: 'กรอกชื่อ เบอร์โทร และรายละเอียดสเปกงาน', features: ['Contact Form แบบกระชับ (3-4 ช่อง)', 'ปุ่ม LINE Official / Call Directly', 'ตารางจองเวลานัดหมาย'] }
+                        ],
+                        homepageBlocks: [
+                            { name: 'Header & Contact CTA', desc: 'เมนูหลัก + เบอร์โทรสายด่วน + ปุ่มขอใบเสนอราคา' },
+                            { name: 'Hero Value Pitch', desc: 'หัวข้อแก้ปัญหาลูกค้า + ปุ่มนัดคุยงาน + ฟอร์มสั้น' },
+                            { name: 'Client Logo Cloud', desc: 'แสดงโลโก้แบรนด์ชั้นนำที่เคยใช้บริการ' },
+                            { name: 'Core Services Grid', desc: 'การ์ดสรุปบริการหลัก 3-4 รายการ' },
+                            { name: 'Featured Case Study', desc: 'โชว์ผลงานเด่นก่อน-หลัง พร้อมผลลัพธ์เชิงตัวเลข' }
+                        ],
+                        detailBlocks: [
+                            { name: 'Service Overview & Scope', desc: 'ขอบเขตงาน รายละเอียดขั้นตอน และสิ่งที่ลูกค้าจะได้รับ' },
+                            { name: 'Pricing Packages', desc: 'ตารางเปรียบเทียบแพ็กเกจราคาและฟีเจอร์' },
+                            { name: 'Process Timeline', desc: 'ขั้นตอนการทำงาน 1-2-3-4 จากเริ่มจนส่งมอบ' },
+                            { name: 'Lead Form Block', desc: 'ฟอร์มรับโจทย์โครงการเพื่อประเมินราคา' }
+                        ]
+                    },
+                    corporate: {
+                        category: 'Corporate & B2B',
+                        badgeClass: 'bg-blue-500/20 text-blue-300 border border-blue-500/30',
+                        title: 'เว็บไซต์องค์กรและธุรกิจ B2B (Corporate & B2B Website)',
+                        description: 'เน้นการสร้างภาพลักษณ์ความมั่นคง ความน่าเชื่อถือ วิสัยทัศน์ ข้อมูลนักลงทุน และข่าวสารองค์กร',
+                        coreObjective: 'สร้างความน่าเชื่อถือและพันธมิตรธุรกิจ (Build Trust & Credibility)',
+                        realWebsites: [
+                            { name: 'PTT PLC', url: 'https://www.pttplc.com' },
+                            { name: 'SCG Group', url: 'https://www.scg.com' },
+                            { name: 'Kasikornbank', url: 'https://www.kasikornbank.com' },
+                            { name: 'Thai Airways', url: 'https://www.thaiairways.com' }
+                        ],
+                        journeyTable: [
+                            { name: 'Discovery', tagClass: 'bg-amber-500/20 text-amber-300 border border-amber-500/30', behavior: 'นักลงทุน พันธมิตร หรือสมัครงาน เข้ามาทำความรู้จักองค์กร', example: 'ค้นหาชื่อบริษัทจากข่าว หรือการเจรจา B2B', features: ['วิสัยทัศน์องค์กร (Vision & Mission)', 'แถบข่าวประชาสัมพันธ์เด่น', 'มาตรฐานสากล/ESG Badges'] },
+                            { name: 'Consideration', tagClass: 'bg-brand-500/20 text-brand-300 border border-brand-500/30', behavior: 'ศึกษานโยบาย โครงสร้างกลุ่มธุรกิจ และประวัติคณะผู้บริหาร', example: 'เปิดอ่านรายงานประจำปี และผลประกอบการ', features: ['ศูนย์ข้อมูลนักลงทุน (IR Hub)', 'โครงสร้างธุรกิจในเครือ', 'คณะผู้บริหาร & นโยบายความยั่งยืน'] },
+                            { name: 'Decision', tagClass: 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30', behavior: 'ติดต่อฝ่ายขาย B2B ติดต่อสอบถามนักลงทุนสัมพันธ์ หรือสมัครงาน', example: 'ส่งอีเมลจัดซื้อจัดจ้าง หรือกรอกฟอร์มสมัครงาน', features: ['ช่องทางติดต่อแยกฝ่าย (Sales/IR/HR)', 'แผนที่สำนักงาน/สาขา', 'ฟอร์มติดต่อจัดซื้อจัดจ้าง'] }
+                        ],
+                        homepageBlocks: [
+                            { name: 'Global Header & Language Switcher', desc: 'เมนูองค์กร + ปุ่มเปลี่ยนภาษา (TH/EN)' },
+                            { name: 'Corporate Vision Hero', desc: 'วิดีโอ/ภาพสไลด์วิสัยทัศน์ระดับสากล' },
+                            { name: 'Key Highlights & Stats', desc: 'ตัวเลขความสำเร็จ (ยอดขาย, จำนวนประเทศ, พนักงาน)' },
+                            { name: 'Business Units Grid', desc: 'การ์ดแสดงกลุ่มธุรกิจหลักในเครือ' },
+                            { name: 'News & Investor Updates', desc: 'ข่าวประชาสัมพันธ์ และราคาหุ้น/รายงาน IR' }
+                        ],
+                        detailBlocks: [
+                            { name: 'Business Unit Overview', desc: 'ข้อมูลเชิงลึกของแต่ละกลุ่มธุรกิจ' },
+                            { name: 'Financial Downloads', desc: 'ดาวน์โหลดรายงานประจำปี (PDF/IR)' },
+                            { name: 'Leadership Team Profiles', desc: 'ประวัติและคุณวุฒิของผู้บริหาร' },
+                            { name: 'Office Contact & Map', desc: 'ที่อยู่สำนักงานใหญ่ พร้อมแผนที่ Google Maps' }
+                        ]
+                    },
+                    education: {
+                        category: 'Education & LMS',
+                        badgeClass: 'bg-purple-500/20 text-purple-300 border border-purple-500/30',
+                        title: 'เว็บไซต์คอร์สเรียนและสถาบันการศึกษา (Education & LMS Portal)',
+                        description: 'เน้นการนำเสนอหลักสูตร สารบัญบทเรียน ตัวอย่างวิดีโอทดลองเรียน รีวิวจากผู้เรียน และระบบสมัครสมาชิก',
+                        coreObjective: 'กระตุ้นการสมัครเรียนและสร้างฐานสมาชิก (Drive Course Enrolments)',
+                        realWebsites: [
+                            { name: 'Skooldio', url: 'https://www.skooldio.com' },
+                            { name: 'FutureSkill', url: 'https://futureskill.co' },
+                            { name: 'Chula MOOC', url: 'https://mooc.chula.ac.th' },
+                            { name: 'Coursera', url: 'https://www.coursera.org' }
+                        ],
+                        journeyTable: [
+                            { name: 'Discovery', tagClass: 'bg-amber-500/20 text-amber-300 border border-amber-500/30', behavior: 'ผู้เรียนต้องการอัปสกิลหรือค้นหาคอร์สแก้ปัญหาการทำงาน', example: 'ค้นหา "คอร์สเรียน Photoshop เว็บไซต์"', features: ['ช่องค้นหาหลักสูตร', 'หมวดหมู่วิชาเรียน', 'Banner คอร์สแนะนำ'] },
+                            { name: 'Consideration', tagClass: 'bg-brand-500/20 text-brand-300 border border-brand-500/30', behavior: 'ตรวจดูสารบัญวิชา ดูคลิปทดลองเรียน ประวัติผู้สอน และผลลัพธ์ที่ได้', example: 'คลิกดูวิดีโอตัวอย่างฟรี 3 นาทีแรก', features: ['สารบัญบทเรียน (Syllabus)', 'วิดีโอ Preview ทดลองเรียนฟรี', 'ประวัติผู้สอน & คะแนนรีวิว'] },
+                            { name: 'Decision', tagClass: 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30', behavior: 'ชำระเงินลงทะเบียนเข้าเรียน หรือเลือกสมัครสมาชิกรายเดือน', example: 'กดปุ่มสมัครเรียน ชำระผ่าน PromptPay/บัตรเครดิต', features: ['ปุ่ม Enroll Now / สมัครเรียน', 'ระบบคูปองส่วนลด', 'การันตีรับ Certificate'] }
+                        ],
+                        homepageBlocks: [
+                            { name: 'Learning Nav Bar', desc: 'หมวดหมู่วิชา + ช่องค้นหา + ปุ่มเข้าสู่ระบบ/สมัครสมาชิก' },
+                            { name: 'Hero Course Pitch', desc: 'ข้อความสร้างแรงบันดาลใจ + คอร์สฮิตประจำสัปดาห์' },
+                            { name: 'Category Filter Badges', desc: 'แท็กหมวดหมู่ (Web, Graphic, Business, Data)' },
+                            { name: 'Popular Courses Grid', desc: 'การ์ดคอร์สเรียน พร้อมราคา คะแนนดาว และจำนวนผู้เรียน' },
+                            { name: 'Student Testimonials & Certs', desc: 'รีวิวผู้สำเร็จการศึกษา + ตัวอย่างใบประกาศฯ' }
+                        ],
+                        detailBlocks: [
+                            { name: 'Course Header & Trailer Video', desc: 'วิดีโอตัวอย่างบทเรียน + ปุ่มลงทะเบียน' },
+                            { name: 'Curriculum Syllabus Accordion', desc: 'รายการบทเรียนย่อย แยกตามโมดูล' },
+                            { name: 'Instructor Bio', desc: 'ประวัติและประสบการณ์ทำงานจริงของผู้สอน' },
+                            { name: 'Student Reviews & Ratings', desc: 'คะแนนรีวิวจากผู้เรียนย้อนหลัง' }
+                        ]
+                    }
+                },
+                researchKeywords: [
+                    {
+                        id: 1,
+                        cat: 'ecommerce',
+                        categoryLabel: 'E-Commerce',
+                        badgeClass: 'bg-pink-500/20 text-pink-300 border border-pink-500/30',
+                        borderClass: 'border-pink-500/30',
+                        platform: 'YouTube / Dribbble',
+                        icon: 'fa-solid fa-cart-shopping text-pink-400',
+                        title: 'E-Commerce UI UX Best Practices 2026',
+                        keyword: 'E-commerce UI UX Best Practices 2026',
+                        description: 'เรียนรู้การวางโครงสร้างหน้าสินค้า, ตัวกรอง Search Filter, และการออกแบบ Checkout Flow ที่ลดอัตรา Abandoned Cart',
+                        benchmarks: [
+                            'ตำแหน่งของปุ่ม Add to Cart แบบ Sticky บนจอมือถือ',
+                            'การจัดระเบียบตารางไซส์ และภาพ Gallery 360 องศา',
+                            'การแสดง Trust Badge ความปลอดภัยขณะชำระเงิน'
+                        ]
+                    },
+                    {
+                        id: 2,
+                        cat: 'service',
+                        categoryLabel: 'Service & Lead',
+                        badgeClass: 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30',
+                        borderClass: 'border-cyan-500/30',
+                        platform: 'YouTube / Behance',
+                        icon: 'fa-solid fa-handshake text-cyan-400',
+                        title: 'High Converting Landing Page Design Layout',
+                        keyword: 'High Converting Landing Page Design Layout',
+                        description: 'ศึกษาวิธีการวางสถาปัตยกรรมข้อมูล และตำแหน่งปุ่ม Call-To-Action (CTA) ที่กระตุ้นให้ผู้ใช้ฝากข้อมูลติดต่อสูงขึ้น',
+                        benchmarks: [
+                            'การใช้ Headline แบบ Problem-Solution ใน Hero Section',
+                            'จำนวนช่องกรอกข้อมูลใน Lead Form ที่พอเหมาะ',
+                            'การวางตำแหน่ง Logo Client และ Testimonials'
+                        ]
+                    },
+                    {
+                        id: 3,
+                        cat: 'corporate',
+                        categoryLabel: 'Corporate & B2B',
+                        badgeClass: 'bg-blue-500/20 text-blue-300 border border-blue-500/30',
+                        borderClass: 'border-blue-500/30',
+                        platform: 'YouTube / Awwwards',
+                        icon: 'fa-solid fa-building text-blue-400',
+                        title: 'Corporate Website UI Design System Guidelines',
+                        keyword: 'Corporate Website UI Design System Guidelines',
+                        description: 'วิเคราะห์โครงสร้างเว็บองค์กรใหญ่ การสื่อสารวิสัยทัศน์ CI ความน่าเชื่อถือ และระบบจัดเก็บข่าวสาร/นักลงทุนสัมพันธ์',
+                        benchmarks: [
+                            'การเลือกใช้ Typography และโทนสีตาม Corporate Identity',
+                            'โครงสร้างเมนู Multi-Level Navigation',
+                            'การนำเสนอข้อมูลสถิติผลประกอบการด้วย Infographics'
+                        ]
+                    },
+                    {
+                        id: 4,
+                        cat: 'education',
+                        categoryLabel: 'Education & LMS',
+                        badgeClass: 'bg-purple-500/20 text-purple-300 border border-purple-500/30',
+                        borderClass: 'border-purple-500/30',
+                        platform: 'YouTube / Pinterest',
+                        icon: 'fa-solid fa-graduation-cap text-purple-400',
+                        title: 'LMS Course Platform UI UX Design Tutorial',
+                        keyword: 'LMS Course Platform UI UX Design Tutorial',
+                        description: 'แนวทางการออกแบบสถาปัตยกรรมพอร์ทัลคอร์สเรียน การจัดหมวดหมู่วิชา สารบัญบทเรียน และการ์ดแสดงผลคอร์ส',
+                        benchmarks: [
+                            'การดีไซน์ Accordion สำหรับสารบัญบทเรียน',
+                            'การแสดงคะแนนดาว และจำนวนผู้เรียนย้อนหลัง',
+                            'ตำแหน่งปุ่ม Preview ทดลองเรียนฟรี'
+                        ]
+                    },
+                    {
+                        id: 5,
+                        cat: 'code',
+                        categoryLabel: 'Code Embeds & Sites',
+                        badgeClass: 'bg-amber-500/20 text-amber-300 border border-amber-500/30',
+                        borderClass: 'border-amber-500/30',
+                        platform: 'YouTube / GitHub',
+                        icon: 'fa-solid fa-code text-amber-400',
+                        title: 'Google Sites HTML Code Embed Custom Widget',
+                        keyword: 'Google Sites HTML Code Embed Custom Widget',
+                        description: 'เทคนิคการสคริปต์และฝังลูกเล่น Custom HTML/CSS/JS ลงบน Google Sites เพื่อเพิ่มความน่าสนใจระดับพรีเมียม',
+                        benchmarks: [
+                            'การทำ Floating Chat Button ติดหน้าจอ',
+                            'การปรับแต่ง Interactive Slider / Accordion',
+                            'การจัดการ Responsive Breakpoints บนจอมือถือ'
+                        ]
+                    },
+                    {
+                        id: 6,
+                        cat: 'ecommerce',
+                        categoryLabel: 'E-Commerce',
+                        badgeClass: 'bg-pink-500/20 text-pink-300 border border-pink-500/30',
+                        borderClass: 'border-pink-500/30',
+                        platform: 'YouTube / Dribbble',
+                        icon: 'fa-solid fa-mobile-screen text-pink-400',
+                        title: 'Mobile First E-Commerce UI UX Redesign',
+                        keyword: 'Mobile First E-Commerce UI UX Redesign',
+                        description: 'ศึกษาพฤติกรรมการใช้งานผ่านจอมือถือของผู้ซื้อ เช่น การใช้นิ้วโป้งกดสั่งซื้อ (Thumb Zone) และเมนูลัดด้านล่าง',
+                        benchmarks: [
+                            'การวางปุ่มสำคัญให้อยู่ในระยะ Thumb Zone',
+                            'การ์ดปัดสไลด์สินค้าแบบ Horizontal Touch Scroll',
+                            'ขั้นตอนชำระเงินที่ลดจำนวนคลิกให้น้อยที่สุด'
+                        ]
+                    }
+                ],
+                get filteredResearchKeywords() {
+                    return this.researchKeywords.filter(item => {
+                        const matchCat = this.researchCategory === 'all' || item.cat === this.researchCategory;
+                        const matchQuery = !this.researchQuery || 
+                            item.keyword.toLowerCase().includes(this.researchQuery.toLowerCase()) ||
+                            item.title.toLowerCase().includes(this.researchQuery.toLowerCase()) ||
+                            item.description.toLowerCase().includes(this.researchQuery.toLowerCase());
+                        return matchCat && matchQuery;
+                    });
+                }
+            }
+        }
+    </script>
+</body>
+</html>
